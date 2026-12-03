@@ -1,0 +1,13 @@
+{
+  "name": "prodan-tartufi-viber-dual-ai",
+  "version": "6.0.1",
+  "private": true,
+  "description": "Prodan Tartufi mobile-first Viber orders with OpenAI and Gemini backend \u2014 Netlify edition",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test-api.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

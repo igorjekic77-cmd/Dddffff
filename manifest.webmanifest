@@ -1,0 +1,49 @@
+{
+  "id": "./",
+  "name": "Prodan Tartufi — Viber Narudžbe · ChatGPT + Gemini",
+  "short_name": "PT Viber AI",
+  "description": "Unos Viber narudžbi putem ChatGPT ili Gemini AI servisa, OCR, PDF/Excel, kontrola duplikata i Excel izvoz.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#211914",
+  "background_color": "#f5f1e9",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "share_target": {
+    "action": "./share",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "files",
+          "accept": [
+            "image/*",
+            "application/pdf",
+            "text/plain",
+            "text/csv",
+            "application/vnd.ms-excel",
+            "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+            "application/vnd.ms-excel.sheet.macroEnabled.12"
+          ]
+        }
+      ]
+    }
+  }
+}

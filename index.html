@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#211914">
+<title>Prodan Tartufi | Viber narudžbe v6 · ChatGPT + Gemini</title>
+<style>
+:root{--dark:#211914;--dark2:#362820;--gold:#ca9f49;--goldlight:#fff4d9;--bg:#f5f1e9;--white:#fff;--border:#ded7ca;--muted:#746b61;--green:#1a6842;--greenbg:#e7f4ed;--red:#b32322;--redbg:#fff0ef;--blue:#275a9b;--radius:12px}
+*{box-sizing:border-box}body{background:var(--bg);margin:0;color:var(--dark);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select,textarea{font:inherit}button{border:1px solid var(--border);border-radius:9px;background:#fff;color:var(--dark);padding:9px 13px;font-weight:650;cursor:pointer}button:hover{filter:brightness(.97)}button:disabled{cursor:not-allowed;opacity:.5}.btn-dark{background:var(--dark);color:#fff;border-color:var(--dark)}.btn-gold{background:var(--gold);border-color:var(--gold);color:var(--dark)}.btn-green{background:var(--green);border-color:var(--green);color:#fff}.btn-red{color:var(--red);background:var(--redbg);border-color:#f3d0cd}.btn-small{font-size:12px;padding:6px 9px}input:not([type=file]):not([type=checkbox]),select,textarea{width:100%;background:#fff;border:1px solid #cfc5b7;border-radius:8px;padding:9px 10px;color:var(--dark);min-width:0}input:focus,textarea:focus,select:focus{outline:2px solid #e2c178;outline-offset:0}input[type=checkbox]{width:17px;height:17px;accent-color:var(--green)}label{font-weight:650;font-size:12px;display:block;margin:0 0 6px}.muted{color:var(--muted)}.tiny{font-size:12px}.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.hide{display:none!important}.wrap{max-width:1300px;margin:auto;padding:0 16px}.header{background:linear-gradient(130deg,#201711,#39291f);color:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:10}.topline{display:flex;gap:16px;justify-content:space-between;align-items:center;padding:14px 0}.identity{display:flex;align-items:center;gap:12px}.mark{width:43px;height:43px;background:var(--gold);border-radius:10px;color:var(--dark);display:grid;place-items:center;font-size:17px;font-weight:900}.identity h1{margin:0;font-size:18px}.identity small{color:#ddd0bc}.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:11px}.tabs button{white-space:nowrap;background:#ffffff15;color:#eae4dc;border:1px solid #ffffff25}.tabs button.active{background:var(--gold);color:var(--dark);border-color:var(--gold)}main{padding-top:20px;padding-bottom:45px}.panel{display:none}.panel.active{display:block}.cols{display:grid;grid-template-columns:minmax(310px,390px) minmax(0,1fr);gap:18px;align-items:start}.cols-price{grid-template-columns:minmax(270px,330px) minmax(0,1fr)}.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:17px;margin-bottom:17px;box-shadow:0 3px 15px #24180f0a}.card h2{font-size:16px;margin:0}.card h3{font-size:14px;margin:0}.cardhead{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:14px}.field{margin-bottom:13px}.hstack{display:flex;align-items:center;flex-wrap:wrap;gap:8px}.split{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.grow{flex:1;min-width:0}.full{width:100%}.note{background:var(--goldlight);border:1px solid #ecd69c;border-radius:9px;padding:11px 12px;margin-bottom:13px;font-size:12px}.errornote{background:var(--redbg);border-color:#f5bcb6}.successnote{background:var(--greenbg);border-color:#b4dcc5}.drop{border:2px dashed #d4b675;padding:19px 12px;background:#fffcf5;border-radius:10px;cursor:pointer;text-align:center}.drop:hover,.drop.drag{background:var(--goldlight);border-color:var(--gold)}.drop:focus{outline:3px solid var(--gold)}.drop strong{display:block}.files{margin-top:9px;display:grid;gap:6px}.fileitem{display:flex;align-items:center;gap:8px;padding:7px 9px;border:1px solid var(--border);background:#faf8f4;border-radius:7px}.fileitem span:nth-child(2){overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.pill{display:inline-block;border-radius:100px;padding:3px 8px;font-size:11px;font-weight:750;background:var(--goldlight);color:#785614;white-space:nowrap}.pill.green{background:var(--greenbg);color:var(--green)}.pill.red{background:var(--redbg);color:var(--red)}.pill.blue{background:#eaf2fb;color:var(--blue)}.pill.gray{background:#eeeae4;color:#59514a}.listing{display:grid;gap:7px}.customer{cursor:pointer;border:1px solid var(--border);background:#fff;border-radius:9px;padding:11px;display:flex;justify-content:space-between;gap:10px;align-items:center}.customer.active{border-color:var(--gold);background:var(--goldlight)}.tablewrap{overflow:auto;max-height:550px;border:1px solid var(--border);border-radius:9px}table{border-collapse:collapse;width:100%;font-size:12px;min-width:610px}th{position:sticky;top:0;z-index:1;background:#f6f2ec;color:#60564f;font-size:11px;text-align:left;padding:10px 9px;white-space:nowrap}td{padding:9px;border-top:1px solid #eee8df;vertical-align:middle}td.num,th.num{text-align:right}.numinput{max-width:94px!important;text-align:right;padding:7px!important}.order{border:1px solid var(--border);border-radius:10px;margin:12px 0;overflow:hidden}.orderhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;background:#faf7f1;padding:12px;border-bottom:1px solid var(--border)}.ordertotal{font-weight:800;color:var(--green)}.orderfoot{background:#faf7f1;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px}.preview{border:1px solid #e5c983;background:#fffcf4;border-radius:10px;padding:14px;margin-top:14px}.preview h3{margin:0 0 10px}.preview-row{border-top:1px solid #eee0c1;padding:9px 0;display:grid;grid-template-columns: minmax(0,2fr) minmax(100px,.6fr) minmax(80px,.5fr);gap:8px;align-items:center}.preview-row .raw{font-size:11px;color:var(--muted)}.preview-row select{font-size:12px}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.kpi{border:1px solid var(--border);border-left:4px solid var(--gold);padding:15px;border-radius:10px;background:#fff}.kpi strong{display:block;font-size:24px}.notice{margin-bottom:15px;padding:12px 15px;background:#eaf2fb;color:#1c4e7e;border:1px solid #c2d7ee;border-radius:9px;display:none}.notice.error{display:block;background:var(--redbg);color:var(--red);border-color:#edbab5}.notice.success{display:block;background:var(--greenbg);color:var(--green);border-color:#b0d9c0}.notice.info{display:block}.subline{font-size:12px;color:var(--muted);margin:3px 0 0}.margin-top{margin-top:12px}.mb{margin-bottom:12px}.settings{background:#fbf8f2}.settings summary{cursor:pointer;font-size:13px;font-weight:750}.settings details[open] summary{margin-bottom:12px}.divider{border:0;border-top:1px solid var(--border);margin:15px 0}.danger{color:var(--red)}.sheetline{display:flex;align-items:center;gap:9px}.footerhint{font-size:12px;color:var(--muted);margin-top:6px}@media(max-width:970px){.cols,.cols-price{grid-template-columns:1fr}}@media(max-width:640px){.kpis{grid-template-columns:1fr}.card{padding:12px}.identity h1{font-size:15px}.identity small{font-size:10px}.topline{align-items:flex-start}.topline>.hstack{gap:4px}.topline>.hstack button{font-size:11px;padding:6px}.preview-row{grid-template-columns:1fr 75px}.preview-row>div:first-child{grid-column:1/-1}.tabs button{padding:8px 10px}.wrap{padding:0 11px}}
+
+/* Viber-first v6 · OpenAI, Gemini and local fallback */
+.hero-intro{background:linear-gradient(130deg,#30221a,#57402c);border-radius:14px;color:#fff;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:13px}.hero-intro h2{font-size:22px;margin:3px 0 6px}.hero-intro p{max-width:780px;font-size:13px;margin:0;color:#e7ded3}.eyebrow{font-size:10px;letter-spacing:.13em;font-weight:800;color:#f4c96e}.hero-count{white-space:nowrap;background:#ffffff25;border:1px solid #ffffff33;border-radius:100px;padding:8px 13px;font-size:12px;font-weight:750}.workflow{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}.workflow>span{background:#fff;border:1px solid var(--border);border-radius:100px;padding:6px 11px;font-size:12px;font-weight:650}.workflow b{display:inline-grid;place-items:center;width:20px;height:20px;background:var(--goldlight);color:#664616;border-radius:50%;margin-right:5px}.appcols{grid-template-columns:minmax(310px,440px) minmax(0,1fr)}.import-card{border-top:4px solid var(--gold)}.quick-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:17px}.quick-action{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:3px;padding:13px 5px;min-height:97px;text-align:center}.quick-action strong{font-size:12px;line-height:1.2}.quick-action small{font-size:10px;opacity:.74;line-height:1.3}.quick-icon{font-size:25px;line-height:1.2}.inbox-head{padding:8px 0}.inbox-list{max-height:330px;overflow:auto;display:grid;gap:7px}.inbox-item{display:flex;align-items:center;gap:9px;padding:10px;background:#f9f7f2;border:1px solid var(--border);border-radius:9px;min-width:0}.inbox-item .meta{flex:1;min-width:0}.inbox-item .meta strong{display:block;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.inbox-item .meta small{display:block;color:var(--muted);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.primary-go{font-size:15px;padding:13px}.stats-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-bottom:14px}.stats-strip>div{background:#f9f6f1;border:1px solid var(--border);border-radius:9px;padding:11px}.stats-strip small{display:block;font-size:11px;color:var(--muted)}.stats-strip strong{font-size:21px}.setup-card{font-size:12px;line-height:1.55;color:#51483f}.setup-card p{margin:9px 0}.review-card{border:1px solid var(--border);background:#fff;border-radius:12px;margin:10px 0;padding:13px}.review-card.needs-review{border-color:#d19d59}.review-card.duplicate{border-color:#d97979;background:#fff8f6}.review-top{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-bottom:10px}.review-top small{font-size:11px;color:var(--muted)}.review-item{border-top:1px solid #eee6d9;padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px;align-items:end}.review-item>div:first-child{grid-column:1/-1}.review-item .raw{color:var(--muted);font-size:11px}.review-item select{max-width:100%}.review-item .warn{color:var(--red);font-size:11px;margin:4px 0}.review-save{position:sticky;bottom:8px;display:flex;gap:8px;flex-wrap:wrap;background:#fff;padding:12px;border:1px solid var(--border);box-shadow:0 5px 18px #382d1e1a;border-radius:10px;margin-top:12px;z-index:4}.review-save button{flex:1}.dup-msg{color:#9b3228;font-size:12px;margin-top:6px}.kbd{padding:1px 5px;border:1px solid #cabfaa;border-radius:4px;background:white;font-size:11px}.mobile-only{display:none}
+@media(max-width:970px){.appcols{grid-template-columns:1fr}.hero-intro{padding:15px}.hero-intro h2{font-size:18px}}
+@media(max-width:640px){.header{position:static}.hero-count{display:none}.workflow{gap:5px}.workflow>span{font-size:10px;padding:5px 7px}.workflow b{width:16px;height:16px}.quick-actions{gap:5px}.quick-action{padding:9px 3px;min-height:90px}.quick-action strong{font-size:11px}.quick-action small{font-size:9px}.stats-strip{gap:5px}.stats-strip>div{padding:8px}.stats-strip strong{font-size:18px}.review-save{bottom:5px}.mobile-only{display:initial}}
+
+.ocr-correction{margin-top:11px;padding:10px;background:#f8f6f1;border:1px solid var(--border);border-radius:8px}.ocr-correction summary{font-weight:700;cursor:pointer}.ocr-correction textarea{margin:8px 0;white-space:pre-wrap;min-height:110px}.ocr-correction button{margin-bottom:5px}
+
+/* Android v5: compact local AI controls */
+.local-ai-card{border:1px solid #d5b97b;background:#fffcf6}
+.local-ai-card details[open] summary{font-size:15px}
+.ai-device-status{padding:9px 10px;border-radius:8px;background:#f6f1e8;border:1px solid var(--border);font-size:12px;margin:9px 0}
+.ai-device-status.good{background:#e8f5ed;color:#145333;border-color:#b9ddc9}
+.ai-device-status.warn{background:#fff4db;color:#76510d;border-color:#e4cc94}
+.ai-settings-grid{display:grid;grid-template-columns: minmax(190px,1fr) auto;align-items:end;gap:12px}
+.ai-action-buttons{display:flex;flex-wrap:wrap;gap:7px}
+.ai-progress-wrap{margin:8px 0}.ai-progress-wrap progress{width:100%;height:10px;accent-color:var(--green)}
+.ai-checkbox{display:flex;align-items:center;gap:8px;margin:10px 0;line-height:1.35;font-size:12px}.ai-checkbox input{flex-shrink:0}
+@media(max-width:740px){.ai-settings-grid{grid-template-columns:1fr}.ai-action-buttons>*{flex:1}.local-ai-card{padding:11px}}
+
+.cloud-ai-card{background:#fffcf5;border:1px solid #dfc386;border-top:4px solid var(--gold)}
+.cloud-ai-card summary{cursor:pointer;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cloud-ai-card details[open] summary{margin-bottom:15px}
+.cloud-ai-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cloud-ai-card label{margin-bottom:5px}
+.cloud-ai-card input,.cloud-ai-card select{min-height:44px}
+.cloud-status-row{display:flex;gap:10px;align-items:center}
+@media(max-width:640px){.cloud-ai-grid{grid-template-columns:1fr}.cloud-ai-card summary{font-size:13px}}
+</style>
+</head>
+<body>
+<header class="header"><div class="wrap"><div class="topline"><div class="identity"><div class="mark">PT</div><div><h1>Prodan Tartufi · Viber Narudžbe</h1><small>ChatGPT + Gemini + lokalni OCR · Viber · PDF · Excel</small></div></div><div class="hstack"><button id="backupBtn" class="btn-small">Sigurnosna kopija</button><button id="exportTop" class="btn-gold btn-small">Excel .xlsx</button></div></div><nav class="tabs" id="tabs"><button class="active" data-tab="orders">Narudžbe <span id="countOrders">0</span></button><button data-tab="prices">Cjenici <span id="countPl">0</span></button><button data-tab="db">Baza cijena <span id="countDb">0</span></button><button data-tab="catalog">Katalog (79)</button></nav></div></header>
+<main class="wrap">
+<div class="notice" id="notice" role="alert"></div>
+<div class="card cloud-ai-card"><details id="cloudSettings" open><summary>✨ AI prepoznavanje: ChatGPT ili Gemini <span id="cloudAiBadge" class="pill gray">Provjera veze…</span></summary>
+<div class="cloud-ai-grid">
+  <div><label for="cloudProvider">Odaberite AI model</label><select id="cloudProvider"><option value="auto">Automatski — ChatGPT, zatim Gemini</option><option value="openai">ChatGPT (OpenAI)</option><option value="gemini">Google Gemini</option><option value="local">Samo lokalno (bez slanja na AI servis)</option></select></div>
+  <div><label for="cloudAccess">Pristupna šifra Prodan Tartufi aplikacije</label><input id="cloudAccess" type="password" autocomplete="off" placeholder="Šifra koju odredi administrator" /></div>
+</div>
+<div class="hstack margin-top"><button id="testCloudAi" class="btn-gold btn-small">Provjeri AI vezu</button><button id="showCloudPassword" class="btn-small" type="button">Prikaži šifru</button></div>
+<p id="cloudStatus" class="tiny muted margin-top" aria-live="polite">Za ChatGPT i Gemini potreban je isti online paket aplikacije s postavljenim API ključevima na serveru. Ključevi nisu u telefonu.</p>
+<p class="footerhint">Tekst ili datoteka koju prepoznajete šalje se odabranom pružatelju AI usluge. Za „Automatski” način, nakon greške može se pokušati drugi servis. Podaci narudžbi i dalje se čuvaju lokalno na ovom uređaju.</p>
+</details></div>
+<div class="card settings local-ai-card"><details id="aiSettings"><summary>🧠 AI na ovom uređaju <span id="aiBadge" class="pill blue">Provjera uređaja…</span></summary>
+<p class="tiny" style="margin-bottom:9px"><strong>Rezervna obrada bez API ključa.</strong> OCR fotografija i PDF-ova radi na mobitelu, a dodatni <strong>jezični AI model (LLM)</strong> može tumačiti neuredne poruke i pokušati izdvojiti kupca, proizvode i količine. U ovom lokalnom načinu narudžbe se ne šalju u AI oblak.</p>
+<div class="ai-device-status" id="aiDeviceStatus" aria-live="polite">Provjeravam WebGPU i preglednik…</div>
+<div class="ai-settings-grid">
+  <div><label for="deviceModel">Model koji će se izvršavati na telefonu</label>
+  <select id="deviceModel"><option value="qwen">Preporuka: višejezični Qwen 0.5B (oko 500 MB, GPU)</option><option value="smol">Lakši SmolLM2 135M (oko 120–140 MB, uglavnom EN)</option></select></div>
+  <div class="ai-action-buttons"><button type="button" class="btn-gold" id="installDeviceAi">⬇ Učitaj AI na ovaj uređaj</button><button type="button" id="testDeviceAi" class="btn-small" disabled>Testiraj AI</button></div>
+</div>
+<div class="ai-progress-wrap"><progress id="deviceAiProgress" max="100" value="0" class="hide"></progress><p id="deviceAiStatus" class="tiny muted" aria-live="polite">Prvo preuzimanje modela zahtijeva Wi-Fi/internet. Nakon učitavanja inferencija se izvršava lokalno na telefonu. Model se možda zadrži u predmemoriji preglednika.</p></div>
+<label class="ai-checkbox"><input type="checkbox" id="autoDeviceAi" checked /> Koristi lokalni AI pri prepoznavanju poruka (uz obveznu provjeru prije spremanja)</label>
+<p class="footerhint">Ako model ne možete učitati, aplikacija i dalje radi s lokalnim OCR-om i katalogom od 79 artikala. WebGPU je za veći model nužan; mali model može koristiti i CPU, sporije. Nije moguće izravno čitati Viber grupu bez dijeljenja sadržaja iz Vibera. Podaci ostaju samo u ovom pregledniku — to nije zajednička online baza.</p>
+</details></div>
+<section id="orders" class="panel active">
+  <div class="hero-intro">
+    <div><div class="eyebrow">PRODAN TARTUFI · VIBER ULAZNI SANDUČIĆ</div><h2>Sve ulazne narudžbe na jednom mjestu</h2><p>Iz Viber grupe kopirajte tekst ili podijelite/dodajte screenshot, fotografiju, PDF, Excel ili CSV. Jedna obrada može sadržavati više kupaca.</p></div>
+    <span class="hero-count" id="heroCount">0 spremljenih</span>
+  </div>
+  <div class="workflow"><span><b>1</b> Dodajte poruke</span><span><b>2</b> Prepoznajte</span><span><b>3</b> Provjerite i spremite</span></div>
+  <div class="cols appcols">
+    <div>
+      <div class="card import-card">
+        <div class="cardhead"><div><h2>1. Uvoz iz Vibera</h2><p class="subline">Bez prepisivanja · više poruka i datoteka istovremeno</p></div><button id="exampleBtn" class="btn-small">Probni primjer</button></div>
+        <div class="quick-actions">
+          <button id="clipboardBtn" class="btn-dark quick-action"><span class="quick-icon">▣</span><strong>Zalijepi iz Vibera</strong><small>Kopirani tekst ili slika</small></button>
+          <button id="chooseOrderFiles" class="quick-action"><span class="quick-icon">＋</span><strong>Dodaj datoteke</strong><small>Slike · PDF · Excel</small></button>
+          <button id="cameraOrder" class="quick-action"><span class="quick-icon">◉</span><strong>Fotografiraj</strong><small>Kamera mobitela</small></button>
+        </div>
+        <div class="field"><label for="orderText">Ili zalijepite / upišite tekst narudžbe</label><textarea id="orderText" rows="4" placeholder="Kupac: Restoran Primjer&#10;4806 12 kom&#10;Bijela tartufata 90g x 6&#10;Dostava u petak"></textarea>
+          <div class="split margin-top"><span class="footerhint">Svaka dodana poruka zasebna je ulazna stavka.</span><button id="addTextToInbox" class="btn-small btn-gold">+ Dodaj poruku u sandučić</button></div></div>
+        <div class="drop" id="orderDrop" role="button" tabindex="0"><strong>📎 Dodajte slike, PDF, Excel ili CSV — uz AI ili lokalno</strong><span class="muted tiny">JPG, PNG, WEBP, PDF, XLSX, XLS*, CSV ili TXT · više odjednom</span></div>
+        <input id="orderFiles" type="file" class="hide" multiple accept="image/*,.pdf,.xlsx,.xls,.csv,.txt,.tsv,application/pdf,application/vnd.ms-excel,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/plain,text/csv" />
+        <input id="orderCameraInput" type="file" class="hide" accept="image/*" capture="environment" />
+        <div class="inbox-head split margin-top"><strong>Ulazni sandučić <span id="inboxCount" class="pill">0</span></strong><button class="btn-small btn-red" id="clearInbox">Isprazni</button></div>
+        <div id="inboxList" class="inbox-list"><p class="muted tiny">Još nema dodanih poruka.</p></div>
+        <div class="hide" id="orderFilesList"></div>
+        <div class="field margin-top"><label for="orderDate">Datum ako nije naveden u narudžbi</label><input id="orderDate" type="date" /></div>
+        <button class="btn-green full primary-go" id="processOrder">2. Prepoznaj narudžbe (ChatGPT / Gemini / OCR) <span id="processCount"></span></button>
+        <p id="orderProgress" class="footerhint" aria-live="polite"></p>
+        <div class="tiny muted margin-top">AI radi na uređaju nakon učitavanja modela. Slike/PDF čita OCR, a AI dodatno tumači poruke. Bez učitanog jezičnog modela radi lokalno prepoznavanje. Za stariji binarni .xls preporučuje se .xlsx/CSV.</div>
+      </div>
+      <div id="orderPreview" aria-live="polite"></div>
+    </div>
+    <div>
+      <div class="card"><div class="cardhead"><div><h2>3. Baza narudžbi</h2><p class="subline">Pretraživanje, izmjene, cijene kupaca i izvoz</p></div><div class="hstack"><button class="btn-green btn-small" id="exportOrders">Excel .xlsx</button><button id="csvOrders" class="btn-small">CSV</button><button id="newOrder" class="btn-small">+ Ručno</button></div></div>
+      <div class="stats-strip"><div><small>Narudžbi</small><strong id="statOrders">0</strong></div><div><small>Ukupno kom</small><strong id="statQty">0</strong></div><div><small>Za provjeru</small><strong id="statWarnings">0</strong></div></div>
+      <div class="split mb"><input id="orderSearch" type="search" placeholder="Pretraži kupca, proizvod, šifru ili izvor…" style="max-width:360px"/><strong class="tiny" id="ordersSummary"></strong></div>
+      <div id="ordersList"></div></div>
+      <div class="card setup-card"><h3>Kako koristiti uz Viber grupu?</h3><p><b>Mobitel:</b> kopirajte tekst u Viberu i odaberite „Zalijepi iz Vibera”. Slike i datoteke učitajte preko „Dodaj datoteke”.</p><p><b>Računalo:</b> označite i kopirajte više poruka; slike možete zalijepiti tipkama Ctrl+V ili povući u aplikaciju.</p><p><b>Izravno „Dijeli → Prodan Narudžbe”:</b> dostupno je nakon HTTPS objave i instalacije zasebne PWA verzije, ako Viber ponudi dijeljenje tog sadržaja.</p><p class="tiny muted">Ova verzija sprema bazu lokalno u preglednik. Za zajednički rad više djelatnika potrebna je centralna online baza; do tada koristite izvoz i JSON kopiju na jednom glavnom uređaju.</p></div>
+    </div>
+  </div>
+  <datalist id="knownCustomers"></datalist>
+</section>
+<section id="prices" class="panel"><div class="cols cols-price"><div class="card"><div class="cardhead"><h2>Kupci / cjenici</h2></div><div class="listing" id="customerList"></div><hr class="divider"><h3>+ Novi cjenik</h3><div class="field margin-top"><label for="newCustomer">Naziv kupca</label><input id="newCustomer" placeholder="Novi restoran ili distributer"></div><div class="field"><label for="newMode">Početne stavke</label><select id="newMode"><option value="empty">Prazan cjenik</option><option value="all">Svih 79 artikala bez cijena</option><option value="clone">Kopija odabranog cjenika</option></select></div><div id="cloneSettings" class="hide"><div class="field"><label>Izvorni cjenik</label><select id="cloneSource"></select></div><div class="field"><label>Promjena cijena (%)</label><input id="clonePercent" type="number" value="0" step="0.5"></div></div><button id="createPl" class="btn-dark full">Kreiraj cjenik</button></div><div class="card"><div class="cardhead"><div><h2 id="plTitle">Odabrani cjenik</h2><p class="subline" id="plMeta"></p></div><button id="deletePl" class="btn-red btn-small">Izbriši cjenik</button></div><div class="note"><strong>Važno:</strong> Unaprijed unesene EXW cijene iz izvornog koda označene su kao <strong>DEMO</strong> i nisu potvrđen službeni cjenik. Nepoznate cijene ostaju prazne — ne izmišljaju se.</div><div class="field"><label>Učitaj PDF / slike / CSV cjenika (lokalno, bez ključa)</label><div class="drop" id="plDrop" role="button" tabindex="0"><strong>Dodaj PDF, fotografije ili CSV</strong><span class="muted tiny">Odaberi više datoteka, zatim pregledaj predložene cijene</span></div><input id="plFiles" type="file" accept=".pdf,application/pdf,image/*,.csv,text/csv" multiple class="hide"><div id="plFilesList" class="files"></div></div><button id="processPl" class="btn-gold">AI / OCR prepoznaj i pregledaj cijene</button><span class="tiny muted" id="plProgress"></span><div id="plPreview"></div><hr class="divider"><div class="hstack mb"><select id="addPlProduct" class="grow" style="min-width:160px"></select><input id="addPlPrice" type="number" min="0" step="0.01" placeholder="Cijena €" style="width:115px"><button id="addPlRow" class="btn-small">+ Dodaj</button></div><div class="split mb"><input id="plSearch" placeholder="Filtriraj šifru/proizvod" style="max-width:330px"></div><div class="tablewrap"><table><thead><tr><th>Šifra</th><th>Proizvod</th><th class="num">Cijena €</th><th>Izvor</th><th></th></tr></thead><tbody id="plTable"></tbody></table></div></div></div></section>
+<section id="db" class="panel"><div class="kpis mb"><div class="kpi"><span class="muted tiny">Broj cjenika</span><strong id="dbKpiCustomer">0</strong></div><div class="kpi"><span class="muted tiny">Zapisi artikala</span><strong id="dbKpiEntries">0</strong></div><div class="kpi"><span class="muted tiny">Cijene unesene</span><strong id="dbKpiKnown">0</strong></div></div><div class="card"><div class="cardhead"><div><h2>Baza cijena po kupcu</h2><p class="subline">Svaka izmjena cjenika odmah ažurira bazu</p></div><div class="hstack"><button id="dbXlsx" class="btn-green btn-small">Excel .xlsx</button><button id="dbCsv" class="btn-small">CSV</button></div></div><div class="hstack mb"><select id="dbCustomer" style="max-width:265px"></select><input id="dbSearch" class="grow" placeholder="Filtriraj šifru i naziv" style="max-width:330px"></div><div class="tablewrap"><table><thead><tr><th>Kupac</th><th>Šifra</th><th>Proizvod</th><th class="num">Cijena €</th><th>Izvor</th><th>Izmijenjeno</th></tr></thead><tbody id="dbTable"></tbody></table></div></div></section>
+<section id="catalog" class="panel"><div class="card"><div class="cardhead"><div><h2>Katalog artikala (79)</h2><p class="subline">Katalog preuzet iz izvornog Prodan HTML koda · šifre ostaju tekst (npr. 01, 001)</p></div><input id="catalogSearch" placeholder="Pretraga šifre ili naziva" style="max-width:290px"></div><div class="tablewrap"><table style="min-width:340px"><thead><tr><th>#</th><th>Šifra</th><th>Naziv (HR)</th></tr></thead><tbody id="catalogTable"></tbody></table></div></div><div class="card"><h3>Sigurnosne kopije i vraćanje podataka</h3><p class="subline mb">Podaci su na ovom uređaju / u ovom pregledniku. Izvezite JSON prije brisanja podataka preglednika ili zamjene uređaja.</p><div class="hstack"><button id="backupBottom">Preuzmi JSON kopiju</button><button id="restoreBtn">Učitaj JSON kopiju</button><input type="file" id="restoreFile" accept=".json,application/json" class="hide"></div></div></section>
+</main>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id);const enc=new TextEncoder();
+const CATALOG_DATA=`5754|Tartufata 30g
+4806|Tartufata 90g
+4807|Tartufata 180g
+4808|Tartufata 500g (4%)
+5998|Tartufata 500g (6%)
+T10|Tartufata 500g (10%)
+3329P|Bijela tartufata 30g
+4804|Bijela tartufata 90g
+4805|Bijela tartufata 180g
+6139|Bijela tartufata 500g
+4809|Tartufi i šampinjoni 90g
+6137|Tartufi i šampinjoni 180g
+6591|Tartufi i vrganji 30g
+4810|Tartufi i vrganji 90g
+6590|Tartufi i masline 30g
+4811|Tartufi i masline 90g
+4812|Crni sjeckani tartufi 30g
+5765|Crni sjeckani tartufi 50g
+4813|Crni sjeckani tartufi 90g
+4814|Crni sjeckani tartufi 180g
+5069|Crni sjeckani tartufi 500g
+5004|Bijeli sjeckani tartufi 50g
+5005|Bijeli sjeckani tartufi 90g
+5003|Bijeli sjeckani tartufi 180g
+5000|Bijeli cijeli tartufi 50g
+5001|Bijeli cijeli tartufi 90g
+5002|Bijeli cijeli tartufi 180g
+5714|Maslinovo ulje s cijelim crnim tartufom 100ml
+5713|Maslinovo ulje s cijelim crnim tartufom 250ml
+5715|Maslinovo ulje s cijelim bijelim tartufom 100ml
+5083|Maslinovo ulje s cijelim bijelim tartufom 250ml
+4801|Maslinovo ulje s aromom bijelog tartufa 60ml
+4817|Maslinovo ulje s aromom bijelog tartufa 100ml
+4798|Maslinovo ulje s aromom bijelog tartufa 250ml
+W500|Maslinovo ulje s aromom bijelog tartufa 500ml
+1138|Maslinovo ulje s aromom crnog tartufa 60ml
+3987|Maslinovo ulje s aromom crnog tartufa 100ml
+1137|Maslinovo ulje s aromom crnog tartufa 250ml
+B500|Maslinovo ulje s aromom crnog tartufa 500ml
+5716|Maslinovo ulje s listićem crnog tartufa 100ml
+4819|Maslinovo ulje s listićem crnog tartufa 250ml
+5717|Maslinovo ulje s listićem bijelog tartufa 100ml
+4818|Maslinovo ulje s listićem bijelog tartufa 250ml
+4820|Med s bijelim tartufima 50g
+6149|Med s bijelim tartufima 140g
+6129|Med s bijelim tartufima 500g
+5109|Sol s crnim tartufima 30g
+6148|Sol s crnim tartufima 100g
+6128|Sol s crnim tartufima 500g
+4821|Ekstra džem s tartufima 40g
+8337|Ekstra džem s tartufima 130g
+6152|Maslac s bijelim tartufom 80g
+AC100|Aceto Balsamico di Modena s bijelim tartufom 100ml
+AC|Aceto Balsamico di Modena s bijelim tartufom 250ml
+TRIS|Tartuf Tris Set (Tartufata, Masline, Sol)
+TRIS A|Set Tris A (Tartufata, Vrganji, Džem 40g)
+TRIS B|Set Tris B (Crni sjeckani, Masline, Bijela tartufata)
+ZB25G|Začin od bijelih tartufa 25g
+ZB45G|Začin od bijelih tartufa 45g
+ZC25G|Začin od crnih tartufa 25g
+ZC45G|Začin od crnih tartufa 45g
+6633|Bijela čokolada s bijelim tartufima 60g
+6634S|Tamna čokolada s crnim tartufima i cvijetom soli 60g
+6634|Tamna čokolada s crnim tartufima 60g
+6634N|Tamna čokolada s crnim tartufima i narančom 60g
+6634P|Bijela čokolada s pistacijom i bijelim tartufima 60g
+8432|Krema od lješnjaka s crnim tartufima 120g
+10|Kravlji sir s crnim tartufima (cca 330g)
+11|Kravlji sir s bijelim tartufima (cca 330g)
+39|Kravlji sir s crnim tartufima 240g
+01|Salama s crnim tartufima 200g
+NI|Inox ribež za tartufe
+ND|Drveni ribež za tartufe
+001|Svježi bijeli tartufi (Tuber magnatum pico)
+03TM|Svježi crni tartufi (Tuber melanosporum)
+03TU|Svježi crni tartufi (Tuber uncinatum)
+03|Svježi crni tartufi (Tuber aestivum)
+03TMSC|Svježi crni tartufi (Tuber mesentericum)
+P500|Suhi vrganji`;
+const CAT=CATALOG_DATA.split('\n').map(line=>{const p=line.indexOf('|');return {code:line.slice(0,p),name:line.slice(p+1)}});
+const BYCODE=new Map(CAT.map(p=>[p.code.toUpperCase(),p]));
+const esc=x=>String(x==null?'':x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dayNames=['Nedjelja','Ponedjeljak','Utorak','Srijeda','Četvrtak','Petak','Subota'];
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')};
+const dayOf=x=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(x||'');if(!m)return '';const d=new Date(+m[1],+m[2]-1,+m[3]);return d.getFullYear()===+m[1]&&d.getMonth()===+m[2]-1&&d.getDate()===+m[3]?dayNames[d.getDay()]:''};
+const now=()=>new Date().toLocaleString('hr-HR');
+const uid=prefix=>prefix+'-'+(typeof crypto!=='undefined'&&crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2));
+const money=n=>Number(n).toLocaleString('hr-HR',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const validPrice=x=>x!==''&&x!==null&&x!==undefined&&Number.isFinite(Number(x))&&Number(x)>=0;
+const pval=x=>{if(x===null||x===undefined||String(x).trim()==='')return null;let s=String(x).replace(/[€\s]/g,'').trim();if(s.includes(',')&&s.includes('.')){s=s.lastIndexOf(',')>s.lastIndexOf('.')?s.replace(/\./g,'').replace(',','.'):s.replace(/,/g,'')}else s=s.replace(',','.');const n=Number(s);return Number.isFinite(n)&&n>=0?n:null};
+const textNorm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/\bwhite tartufata\b/g,'bijela tartufata').replace(/\bblack truffle slic(?:e|es)\b/g,'listicem crnog tartufa').replace(/\bwhite truffle slic(?:e|es)\b/g,'listicem bijelog tartufa').replace(/\bblack truffle flakes?\b/g,'listicem crnog tartufa').replace(/\bwhite truffle flakes?\b/g,'listicem bijelog tartufa').replace(/\bolive oil\b/g,'maslinovo ulje').replace(/\btruffle oil\b/g,'maslinovo ulje s aromom tartufa').replace(/\bblack truffles?\b/g,'crni tartufi').replace(/\bwhite truffles?\b/g,'bijeli tartufi').replace(/\btruffles?\b/g,'tartufi').replace(/\bsalt\b/g,'sol').replace(/\bhoney\b/g,'med').replace(/\bbutter\b/g,'maslac').replace(/\bcheese\b/g,'sir').replace(/\bporcini\b/g,'vrganji').replace(/\bmushrooms?\b/g,'sampinjoni').replace(/\bwith\b/g,'s').replace(/\bflav(?:o|ou)r(?:ed)?\b/g,'aromom').replace(/\bblack\b/g,'crni').replace(/\bwhite\b/g,'bijela').replace(/\bpcs\b/g,'kom').replace(/[^a-z0-9%]+/g,' ').replace(/\s+/g,' ').trim();
+const stem=w=>w.replace(/^(bijel)[aioeg]+$/,'bijel').replace(/^(crn)[aioeg]+$/,'crn').replace(/^(tartuf)[a-z]+$/,'tartuf').replace(/^(listic)[a-z]+$/,'listic').replace(/^(sjeckan)[a-z]+$/,'sjeckan').replace(/^(cijel)[a-z]+$/,'cijel').replace(/^(arom)[a-z]+$/,'arom');
+const stop=new Set(['s','i','od','za','u','a','the','kom','pcs','set','tartufa','tartufi']);
+function findProduct(raw,rawCode){
+  const explicit=String(rawCode||'').trim().toUpperCase();if(explicit&&BYCODE.has(explicit))return {product:BYCODE.get(explicit),confidence:1,reason:'Šifra pronađena'};
+  let str=String(raw||'').trim(),n=textNorm(str);
+  const codeHit=/^(?:sifra|sifra artikla|sku|code)?\s*[:#-]?\s*([a-z0-9]+(?:\s+[ab])?)\b/i.exec(n);
+  if(codeHit&&BYCODE.has(codeHit[1].toUpperCase()))return {product:BYCODE.get(codeHit[1].toUpperCase()),confidence:1,reason:'Šifra u tekstu'};
+  const inlineCode=CAT.filter(c=>new RegExp('(?:^|[^\\p{L}\\p{N}])'+c.code.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=$|[^\\p{L}\\p{N}])','iu').test(str));
+  if(inlineCode.length===1&&/\b(?:sifra|sku|code|artikl)\b/i.test(str))return {product:inlineCode[0],confidence:1,reason:'Šifra u retku'};
+  if(!n)return {product:null,confidence:0,reason:'Nedostaje naziv'};
+  const tokens=n.split(' ').filter(w=>w.length>=2&&!stop.has(w)).map(stem);
+  const attr=t=>({sizes:[...t.matchAll(/\b(\d+)\s*(g|ml)\b/g)].map(m=>m[1]+m[2]),pct:[...t.matchAll(/\b(\d+)\s*%/g)].map(m=>m[1]),black:/\bcrn/.test(t),white:/\bbijel/.test(t),aroma:/\barom/.test(t),slices:/\blistic/.test(t),whole:/\bcijel/.test(t),chopped:/\bsjeckan/.test(t),oil:/\bulje/.test(t),tartufata:/\btartufata/.test(t)});
+  const a=attr(n);let best=null,second=null;
+  for(const c of CAT){const cn=textNorm(c.name),b=attr(cn),ct=cn.split(' ').filter(w=>w.length>=2&&!stop.has(w)).map(stem);const intersect=tokens.filter(t=>ct.includes(t)).length;let score=intersect*2/(Math.max(tokens.length,ct.length)+1);if(n===cn)score+=1.1;
+    if(a.sizes.length)score+=a.sizes.some(z=>b.sizes.includes(z))?.75:-1.5;
+    if(a.pct.length)score+=a.pct.some(z=>b.pct.includes(z))?.9:-1.2;
+    if(a.black)score+=b.black?.4:-.85;
+    if(a.white)score+=b.white?.4:-.85;
+    for(const x of ['aroma','slices','whole','chopped','oil','tartufata'])if(a[x])score+=b[x]?.48:-.9;
+    if(!a.black&&!a.white&&!a.sizes.length&&n.length<11)score-=.4;
+    const row={product:c,score};if(!best||score>best.score){second=best;best=row}else if(!second||score>second.score)second=row;
+  }
+  const diff=best?best.score-(second?second.score:0):0;
+  if(!best||best.score<.42)return {product:null,confidence:0,reason:'Nejasan proizvod'};
+  const confidence=best.score>1.7&&diff>.16?.97:best.score>1.05&&diff>.09?.85:best.score>.67&&diff>.16?.7:.48;
+  return {product:best.product,confidence,reason:confidence<.75?'Provjerite varijantu/pakiranje':'Podudaranje po nazivu'};
+}
+const demoPrices={'5754':2.6,'4806':4.8,'4807':8.5,'4808':16.5,'5998':21,'T10':28.5,'3329P':3.4,'4804':6.9,'4805':12.4,'6139':29,'4813':11.5,'4819':8.2,'4818':9.8,'6149':7.5,'6148':4.6,'6152':5.9,'AC':11.2,'TRIS':13.5,'6634S':4.9,'8432':6.8,'10':14.5,'11':16.8,'01':11.9,'NI':12,'P500':38};
+function defaultState(){const prices={};for(const [code,price] of Object.entries(demoPrices))prices[code]={price,source:'DEMO',updatedAt:now()};const mondo={};for(const [c,p] of Object.entries({'5754':2.3,'4806':4.2,'4807':7.5,'T10':25,'4804':6.1,'4819':7.2,'6148':4,'10':12.8,'11':14.8,'01':10.5,'P500':34}))mondo[c]={price:p,source:'DEMO',updatedAt:now()};return {priceLists:[{id:'pl-exw',customerName:'Standardni EXW (DEMO)',isDefault:true,prices},{id:'pl-mondo',customerName:'Konoba Mondo',prices:mondo}],orders:[]}};
+const KEY='prodan_app_v2_2026';let state=defaultState(),selectedPl='pl-mondo',orderQueue=[],plQueue=[],orderDraft=[],priceDraft=[],canStore=true;
+function notice(msg,type='info'){const el=$('notice');el.className='notice '+type;el.textContent=msg;el.scrollIntoView({behavior:'smooth',block:'nearest'});}function clearNotice(){$('notice').className='notice';}
+function load(){try{const s=localStorage.getItem(KEY);if(s){const data=JSON.parse(s);if(Array.isArray(data.priceLists)&&Array.isArray(data.orders)&&data.priceLists.length)state=data;else throw Error('Neispravni podaci')}else{const oldp=localStorage.getItem('pt_app_pricelists_v1'),oldo=localStorage.getItem('pt_app_orders_v1');if(oldp){const p=JSON.parse(oldp);if(Array.isArray(p)&&p.length){state.priceLists=p;state.priceLists.forEach(x=>{if(x.isDefault)x.customerName='Standardni EXW (DEMO)';});}}if(oldo){const o=JSON.parse(oldo);if(Array.isArray(o))state.orders=o;}}}catch(e){state=defaultState();notice('Nije moguće učitati prethodne podatke: '+e.message,'error')}selectedPl=state.priceLists.some(x=>x.id==='pl-mondo')?'pl-mondo':state.priceLists[0].id;save();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));canStore=true;}catch(e){canStore=false;notice('Preglednik ne dopušta trajno spremanje. Odmah preuzmite JSON sigurnosnu kopiju; podaci mogu nestati zatvaranjem stranice.','error');}}
+const getPl=id=>state.priceLists.find(x=>x.id===id);const defaultPl=()=>state.priceLists.find(x=>x.isDefault)||state.priceLists[0];
+function matchCustomer(name){const t=textNorm(name);if(!t||t==='novi kupac'||t==='nepoznati kupac')return null;return state.priceLists.find(x=>!x.isDefault&&textNorm(x.customerName)===t)||state.priceLists.find(x=>!x.isDefault&&(textNorm(x.customerName).includes(t)||t.includes(textNorm(x.customerName))))||null;}
+function getPrice(code,plid){const pl=getPl(plid);const x=pl&&pl.prices&&pl.prices[code];return x&&validPrice(x.price)&&x.source!=='DEMO'?Number(x.price):null;}
+function lineSum(it){return validPrice(it.unitPrice)?Number(it.qty||0)*Number(it.unitPrice):0;}
+function totals(ord){let value=0,missing=0,count=0;for(const it of ord.items||[]){count+=Number(it.qty)||0;if(!validPrice(it.unitPrice))missing++;else value+=lineSum(it);}return {value,missing,count};}
+function productsOptions(sel='',includeEmpty=false){return (includeEmpty?'<option value="">— Odaberite proizvod —</option>':'')+CAT.map(p=>'<option value="'+esc(p.code)+'" '+(sel===p.code?'selected':'')+'>'+esc(p.code+' — '+p.name)+'</option>').join('');}
+function renderFiles(queue,el){$(el).innerHTML=queue.map((f,i)=>'<div class="fileitem"><span class="pill '+(f.type==='application/pdf'?'red':'blue')+'">'+(f.name.toLowerCase().endsWith('.csv')?'CSV':f.name.toLowerCase().endsWith('.pdf')?'PDF':'SLIKA')+'</span><span>'+esc(f.name)+'</span><button class="btn-red btn-small" data-remove="'+i+'">Ukloni</button></div>').join('');}
+function selectTab(tab){document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id===tab));render();}
+function render(){if(!$('ordersList'))return;$('countOrders').textContent=state.orders.length;$('countPl').textContent=state.priceLists.length;$('countDb').textContent=state.priceLists.reduce((sum,p)=>sum+Object.keys(p.prices||{}).length,0);updateDeviceAiBadge();renderOrders();renderPriceLists();renderDatabase();renderCatalog();renderFiles(plQueue,'plFilesList');updateCounters();updateInbox();}
+function renderOrders(){const q=textNorm($('orderSearch').value);const found=state.orders.filter(o=>!q||textNorm([o.id,o.customer,o.date,o.notes,...o.items.map(i=>i.code+' '+i.nameHr)].join(' ')).includes(q));let value=0,pcs=0,missing=0;for(const o of found){const t=totals(o);value+=t.value;pcs+=t.count;missing+=t.missing;}$('ordersSummary').textContent=found.length+' nar. · '+pcs+' kom · '+money(value)+(missing?' · '+missing+' bez cijene':'');$('ordersList').innerHTML=found.length?found.map(o=>{const t=totals(o);const priceOpts=state.priceLists.map(p=>'<option value="'+esc(p.id)+'" '+(p.id===o.priceListId?'selected':'')+'>'+esc(p.customerName)+'</option>').join('');const rows=o.items.map(i=>'<tr><td class="mono"><span class="pill">'+esc(i.code||'?')+'</span></td><td>'+esc(i.nameHr||i.raw||'Nepoznato')+'</td><td><input class="numinput" type="number" min="0.001" step="any" value="'+esc(i.qty)+'" data-qty="'+esc(o.id)+'" data-item="'+esc(i.id)+'"></td><td><input class="numinput" type="number" min="0" step="0.01" placeholder="Nema cijene" value="'+(validPrice(i.unitPrice)?esc(i.unitPrice):'')+'" data-price="'+esc(o.id)+'" data-item="'+esc(i.id)+'"></td><td class="num">'+(validPrice(i.unitPrice)?money(lineSum(i)):'—')+'</td><td><button class="btn-red btn-small" data-delitem="'+esc(o.id)+'" data-item="'+esc(i.id)+'">✕</button></td></tr>').join('');return '<div class="order"><div class="orderhead"><div><div class="hstack"><span class="pill mono">'+esc(o.id)+'</span><input aria-label="Kupac" style="max-width:210px" value="'+esc(o.customer)+'" data-customer="'+esc(o.id)+'"></div><div class="hstack margin-top tiny"><input type="date" aria-label="Datum" style="width:155px" value="'+esc(o.date)+'" data-date="'+esc(o.id)+'"><span>'+esc(dayOf(o.date))+'</span><select style="max-width:190px" data-ordpl="'+esc(o.id)+'">'+priceOpts+'</select></div>'+(o.notes?'<p class="tiny muted">'+esc(o.notes)+'</p>':'')+(o.sourceLabel?'<p class="tiny muted">📎 Izvor: '+esc(o.sourceLabel)+(o.importedAt?' · '+esc(o.importedAt):'')+'</p>':'')+(o.sourceText?'<details class="tiny muted"><summary>Izvorna Viber poruka</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(o.sourceText)+'</pre></details>':'')+'</div><div class="hstack"><strong class="ordertotal">'+money(t.value)+(t.missing?' *':'')+'</strong><span class="pill gray">'+t.count+' kom</span><button class="btn-red btn-small" data-delorder="'+esc(o.id)+'">Izbriši</button></div></div><div class="tablewrap" style="max-height:none"><table><thead><tr><th>Šifra</th><th>Proizvod</th><th>Kol.</th><th>Cijena €</th><th class="num">Ukupno</th><th></th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="orderfoot"><select data-addselect="'+esc(o.id)+'" style="max-width:340px">'+productsOptions()+'</select><button data-addorderitem="'+esc(o.id)+'" class="btn-small">+ Dodaj stavku</button>'+(t.missing?'<span class="tiny danger">* '+t.missing+' stavki bez cijene</span>':'')+'</div></div>';}).join(''):'<div class="note">Nema narudžbi. Zalijepite tekst ili učitajte fotografiju i pokrenite prepoznavanje.</div>'}
+function renderPriceLists(){const p=getPl(selectedPl)||state.priceLists[0];if(!p)return;selectedPl=p.id;$('customerList').innerHTML=state.priceLists.map(x=>'<div class="customer '+(x.id===p.id?'active':'')+'" data-selectpl="'+esc(x.id)+'"><div><strong>'+esc(x.customerName)+'</strong><div class="subline">'+Object.keys(x.prices||{}).length+' stavki</div></div>'+(x.isDefault?'<span class="pill">EXW · DEMO</span>':'')+'</div>').join('');$('cloneSource').innerHTML=state.priceLists.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.customerName)+'</option>').join('');$('plTitle').textContent='Cjenik: '+p.customerName;$('plMeta').textContent=Object.keys(p.prices||{}).length+' artikala · uređivo';$('deletePl').disabled=!!p.isDefault;const q=textNorm($('plSearch').value);const codes=Object.keys(p.prices||{}).filter(c=>!q||textNorm(c+' '+(BYCODE.get(c)?.name||'')).includes(q));$('plTable').innerHTML=codes.length?codes.map(c=>{const it=p.prices[c]||{},name=BYCODE.get(c)?.name||'Nepoznat artikl';return '<tr><td class="mono"><span class="pill">'+esc(c)+'</span></td><td>'+esc(name)+'</td><td><input class="numinput" type="number" step="0.01" min="0" placeholder="—" value="'+(validPrice(it.price)?esc(it.price):'')+'" data-editpl="'+esc(c)+'"></td><td><span class="pill gray">'+esc(it.source||'Ručno')+'</span></td><td><button class="btn-red btn-small" data-rempl="'+esc(c)+'">✕</button></td></tr>'}).join(''):'<tr><td colspan="5">Nema stavki</td></tr>'}
+function databaseRows(){return state.priceLists.flatMap(p=>Object.entries(p.prices||{}).map(([code,entry])=>({plid:p.id,customer:p.customerName,code,name:BYCODE.get(code)?.name||'Nepoznat artikl',price:entry.price,source:entry.source,updatedAt:entry.updatedAt})));}
+function renderDatabase(){const rows=databaseRows();$('dbKpiCustomer').textContent=state.priceLists.length;$('dbKpiEntries').textContent=rows.length;$('dbKpiKnown').textContent=rows.filter(x=>validPrice(x.price)).length;const prev=$('dbCustomer').value||'ALL';$('dbCustomer').innerHTML='<option value="ALL">Svi kupci</option>'+state.priceLists.map(p=>'<option value="'+esc(p.id)+'" '+(prev===p.id?'selected':'')+'>'+esc(p.customerName)+'</option>').join('');const filter=$('dbCustomer').value,q=textNorm($('dbSearch').value);const filtered=rows.filter(r=>(filter==='ALL'||r.plid===filter)&&(!q||textNorm(r.customer+' '+r.code+' '+r.name).includes(q)));$('dbTable').innerHTML=filtered.length?filtered.map(r=>'<tr><td><strong>'+esc(r.customer)+'</strong></td><td class="mono">'+esc(r.code)+'</td><td>'+esc(r.name)+'</td><td class="num">'+(validPrice(r.price)?money(r.price):'—')+'</td><td>'+esc(r.source||'')+'</td><td class="tiny">'+esc(r.updatedAt||'')+'</td></tr>').join(''):'<tr><td colspan="6">Nema rezultata</td></tr>'}
+function renderCatalog(){const q=textNorm($('catalogSearch').value);$('catalogTable').innerHTML=CAT.filter(p=>!q||textNorm(p.code+' '+p.name).includes(q)).map(p=>'<tr><td class="muted">'+(CAT.indexOf(p)+1)+'</td><td class="mono"><span class="pill">'+esc(p.code)+'</span></td><td>'+esc(p.name)+'</td></tr>').join('')}
+/* ===========================================================
+   V6: Cloud AI gateway, with safe local fallback.
+   API credentials live only on server; the staff access code
+   remains in volatile sessionStorage and never enters exports.
+   =========================================================== */
+let cloudInfo=null;
+const cloudMode=()=>($('cloudProvider')?.value||'local');
+function cloudEnabled(){return cloudMode()!=='local'&&location.protocol!=='file:';}
+function cloudCode(){return $('cloudAccess')?.value?.trim()||'';}
+function setCloudMessage(message,type='info'){
+ $('cloudStatus').textContent=message;
+ const badge=$('cloudAiBadge');badge.textContent=type==='success'?'AI dostupan':type==='error'?'Nije povezano':'Postavljanje';
+ badge.className='pill '+(type==='success'?'green':type==='error'?'red':'blue');
+}
+async function probeCloud(){
+ if(location.protocol==='file:'){
+  setCloudMessage('Ova HTML datoteka može koristiti lokalni OCR, ali za ChatGPT i Gemini mora biti objavljen cijeli ZIP paket na HTTPS serveru.','error');
+  return;
+ }
+ try{
+  const r=await fetch('./api/ai',{cache:'no-store'});if(!r.ok)throw Error('API poslužitelj nije pronađen (HTTP '+r.status+').');
+  cloudInfo=await r.json();
+  const available=[cloudInfo.openai?'ChatGPT ✓':'ChatGPT —',cloudInfo.gemini?'Gemini ✓':'Gemini —'].join(' · ');
+  if(!cloudInfo.openai&&!cloudInfo.gemini)throw Error('Nijedan API ključ nije postavljen na serveru. '+available);
+  setCloudMessage(available+(cloudInfo.requiresAccessCode?' · Unesite pristupnu šifru.':' · Administrator mora dodati pristupnu šifru.'),'success');
+ }catch(err){cloudInfo=null;setCloudMessage('Cloud AI nedostupan: '+err.message+'. Lokalni OCR i tekstualne narudžbe rade bez servera.','error');}
+}
+async function blobToBase64(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result||'').split(',')[1]||'');reader.onerror=()=>reject(Error('Datoteku nije moguće učitati.'));reader.readAsDataURL(blob);});}
+async function prepareCloudFile(file){
+ let blob=file,mime=file.type||'';
+ if(/\.pdf$/i.test(file.name))mime='application/pdf';
+ if(!mime&&/\.jpe?g$/i.test(file.name))mime='image/jpeg';
+ if(!mime&&/\.png$/i.test(file.name))mime='image/png';
+ if(!mime&&/\.webp$/i.test(file.name))mime='image/webp';
+ if(mime.startsWith('image/')&&file.size>400000){
+  // Resize mobile screenshots/photos before uploading, preserving readability.
+  try{
+   const image=await createImageBitmap(file);
+   const factor=Math.min(1,1900/Math.max(image.width,image.height));
+   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(image.width*factor));canvas.height=Math.max(1,Math.round(image.height*factor));
+   const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(image,0,0,canvas.width,canvas.height);image.close?.();
+   let quality=.84;do{blob=await new Promise(r=>canvas.toBlob(r,'image/jpeg',quality));quality-=.1;}while(blob?.size>2400000&&quality>.35);
+   mime='image/jpeg';
+  }catch(err){blob=file;mime=file.type||mime;}
+ }
+ if(!blob||blob.size>2500000)throw Error('Datoteka je veća od 2,5 MB. Za PDF ili veliku fotografiju koristit će se lokalni OCR.');
+ return {name:file.name,mimeType:mime,base64:await blobToBase64(blob)};
+}
+async function callCloudAi(task, text='', file=null){
+ if(!cloudEnabled())throw Error('Odabrana je lokalna obrada ili HTML nije objavljen na serveru.');
+ if(!cloudCode())throw Error('Unesite pristupnu šifru aplikacije u AI postavkama.');
+ const payload={task,provider:cloudMode(),today:$('orderDate').value||today(),text:String(text||'').slice(0,30000)};
+ if(file)payload.file=await prepareCloudFile(file);
+ const response=await fetch('./api/ai',{method:'POST',headers:{'Content-Type':'application/json','x-app-code':cloudCode()},body:JSON.stringify(payload)});
+ const data=await response.json().catch(()=>({}));if(!response.ok||!data.ok)throw Error(data.error||'AI servis je odgovorio: HTTP '+response.status);
+ return data;
+}
+function adaptCloudOrders(result,fallbackDate){
+ return (result.orders||[]).map(o=>({customer:o.customer||'',date:dayOf(o.date)?o.date:fallbackDate,notes:o.notes||'',items:(o.items||[]).map(it=>({raw:it.raw||'',code:it.code||'',qty:it.qty||0,confidence:it.code?0.98:0.35,reason:it.code?'Izvučeno uz AI':'Artikl nije potvrđen u katalogu'}))})).filter(o=>o.items.length);
+}
+function cloudPriceRows(result,origin){
+ return (result.prices||[]).map(it=>({raw:String(it.raw||''),code:it.code||'',price:it.price===null?null:pval(it.price),confidence:it.code?0.9:0.3,currency:it.currency||'',origin:'AI '+(result.providerUsed==='openai'?'ChatGPT':'Gemini')+' · '+origin}));
+}
+async function testCloudAi(){
+ const btn=$('testCloudAi');btn.disabled=true;setCloudMessage('Provjeravam stvarno prepoznavanje s odabranim AI servisom…');
+ try{
+  await probeCloud();
+  const result=await callCloudAi('orders','Kupac: AI test Prodan Tartufi\n4806 3 kom');
+  if(!result.orders?.length)throw Error('Model nije prepoznao testnu narudžbu.');
+  setCloudMessage('✓ AI test uspješan: '+(result.providerUsed==='openai'?'ChatGPT':'Gemini')+' ('+result.model+'). Možete slati narudžbe.','success');
+  notice('Provjera uspješna! AI je prepoznao probnu narudžbu.','success');
+ }catch(err){setCloudMessage('Neuspjela provjera: '+err.message,'error');notice('AI veza: '+err.message,'error');}
+ finally{btn.disabled=false;}
+}
+function initCloudUi(){
+ try{$('cloudAccess').value=sessionStorage.getItem('pt_staff_ai_code')||'';}catch(e){}
+ try{$('cloudProvider').value=localStorage.getItem('pt_ai_provider')||'auto';}catch(e){}
+ $('cloudProvider').addEventListener('change',()=>{try{localStorage.setItem('pt_ai_provider',cloudMode())}catch(e){}setCloudMessage(cloudMode()==='local'?'Odabrana lokalna obrada — ne šalje podatke AI servisu.':'Model promijenjen. Pritisnite „Provjeri AI vezu”.');});
+ $('cloudAccess').addEventListener('change',()=>{try{if(cloudCode())sessionStorage.setItem('pt_staff_ai_code',cloudCode());else sessionStorage.removeItem('pt_staff_ai_code');}catch(e){}});
+ $('showCloudPassword').onclick=()=>{$('cloudAccess').type=$('cloudAccess').type==='password'?'text':'password';$('showCloudPassword').textContent=$('cloudAccess').type==='password'?'Prikaži šifru':'Sakrij šifru';};
+ $('testCloudAi').onclick=testCloudAi;
+ probeCloud();
+}
+
+function parsedDate(text,fallback){const iso=/\b(20\d{2})[-/.](\d{1,2})[-/.](\d{1,2})\b/.exec(text);if(iso){const d=[iso[1],iso[2].padStart(2,'0'),iso[3].padStart(2,'0')].join('-');if(dayOf(d))return d;}const eu=/\b(\d{1,2})[./](\d{1,2})[./](20\d{2})\b/.exec(text);if(eu){const d=[eu[3],eu[2].padStart(2,'0'),eu[1].padStart(2,'0')].join('-');if(dayOf(d))return d;}return fallback;}
+function extractQty(line){let s=line.trim().replace(/^[-•*]\s*/,'');let qty=null,m;
+  const skuQty=/^([A-Za-z0-9]+(?:\s+[AB])?)\s*(?:[x×-]|\s)\s*(\d+(?:[.,]\d+)?)\s*(?:kom\.?|pcs?\.?)?$/i.exec(s);
+  if(skuQty&&BYCODE.has(skuQty[1].toUpperCase())&&Number(skuQty[2].replace(',','.'))>0)return {raw:skuQty[1].toUpperCase(),qty:Number(skuQty[2].replace(',','.'))};
+  if((m=/^(\d+(?:[.,]\d+)?)\s*(?:x|×|kom\.?|komada|pcs?\.?|bottles?|pak|kut)\s*[:.)-]?\s+?/i.exec(s))){qty=Number(m[1].replace(',','.'));s=s.slice(m[0].length).trim();}
+  else if((m=/^(\d+(?:[.,]\d+)?)\s*[x×]\s*(.+)$/i.exec(s))){qty=Number(m[1].replace(',','.'));s=m[2].trim();}
+  else if((m=/\s+[x×]\s*(\d+(?:[.,]\d+)?)\s*(?:kom\.?|pcs?\.?)?$/i.exec(s))){qty=Number(m[1].replace(',','.'));s=s.slice(0,m.index).trim();}
+  else if((m=/\s*[-–:]\s*(\d+(?:[.,]\d+)?)\s*(?:kom\.?|komada|pcs?\.?)\s*$/i.exec(s))){qty=Number(m[1].replace(',','.'));s=s.slice(0,m.index).trim();}
+  else if((m=/\s+(\d+(?:[.,]\d+)?)\s*(?:kom\.?|komada|pcs?\.?)\s*$/i.exec(s))){qty=Number(m[1].replace(',','.'));s=s.slice(0,m.index).trim();}
+  else if((m=/^(\d+(?:[.,]\d+)?)\s+(.+)$/i.exec(s))&&!BYCODE.has(m[1].toUpperCase())&&/[a-zčćžšđ]/i.test(m[2])){qty=Number(m[1].replace(',','.'));s=m[2].trim();}
+  if(qty===null){const c=/^(?:sifra|sku|code)?\s*[:#]?\s*([0-9a-z]+)\s*[,;\t]\s*(\d+(?:[.,]\d+)?)\s*$/i.exec(s);if(c&&BYCODE.has(c[1].toUpperCase())){qty=Number(c[2].replace(',','.'));s=c[1];}}
+  return {raw:s,qty:qty===null?null:qty};
+}
+function parseLocal(text){let customer='',notes=[],items=[],date=parsedDate(text,$('orderDate').value||today());const lines=text.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);for(let index=0;index<lines.length;index++){let l=lines[index],m;if((m=/^(?:kupac|customer|klijent|za kupca|narucitelj|naručitelj)\s*[:\-]\s*(.+)$/i.exec(l))){customer=m[1].trim();continue;}if((m=/^(?:napomena|note|dostava|delivery|adresa|address)\s*[:\-]\s*(.+)$/i.exec(l))){notes.push(l);continue;}if(/^(?:narudzba|narudžba|order|datum|date|pozdrav|hvala|lp|postovani|poštovani)\b/i.test(l)){if(/^(?:narudzba|narudžba|order|datum|date)/i.test(l))continue;notes.push(l);continue;}const parsed=extractQty(l),matched=findProduct(parsed.raw,'');if(!customer&&index===0&&parsed.qty===null&&!matched.product&&l.length<65){customer=l.replace(/^(?:od|from)\s*[:\-]?\s*/i,'');continue;}if(parsed.qty!==null||matched.confidence>=.75){if(parsed.qty===null){items.push({raw:l,code:matched.product?.code||'',qty:0,confidence:Math.min(.55,matched.confidence),reason:'Količina nije navedena — pretpostavljeno 1; provjerite'});}else if(parsed.qty>0){items.push({raw:parsed.raw,code:matched.product?.code||'',qty:parsed.qty,confidence:matched.confidence,reason:matched.reason});}else notes.push(l);}else notes.push(l);}
+  if(!customer){const hit=state.priceLists.filter(x=>!x.isDefault).find(p=>textNorm(text).includes(textNorm(p.customerName)));customer=hit?.customerName||'Nepoznati kupac';}
+  return [{customer,date,notes:notes.join(' | ').slice(0,500),items}];}
+/* ========= OCR NA UREĐAJU: Tesseract.js + PDF.js =========
+ * Libraries and language models are fetched to the device from public CDNs.
+ * No image or document is POSTed to any service by these functions.
+ */
+const OCR_CDNS=[
+ 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js',
+ 'https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js'
+];
+const PDF_CDNS=[
+ 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js',
+ 'https://unpkg.com/pdfjs-dist@3.11.174/build/pdf.min.js'
+];
+const PDF_WORKER='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+let ocrWorker=null,ocrPromise=null,libsLoaded={};
+function loadJs(url){return new Promise((resolve,reject)=>{
+ const s=document.createElement('script');s.src=url;s.async=true;
+ const timer=setTimeout(()=>{s.remove();reject(Error('Isteklo vrijeme preuzimanja biblioteke'))},25000);
+ s.onload=()=>{clearTimeout(timer);resolve()};s.onerror=()=>{clearTimeout(timer);s.remove();reject(Error('Nije dostupna OCR biblioteka'))};document.head.appendChild(s);
+});}
+async function loadLib(name,urls,test){
+ if(test())return;
+ if(libsLoaded[name])return libsLoaded[name];
+ libsLoaded[name]=(async()=>{
+ let last;
+ for(const url of urls){try{await loadJs(url);if(test())return;}catch(err){last=err}}
+ throw Error('Ne mogu preuzeti '+name+'. Potrebna je internetska veza pri prvom pokretanju. '+(last?.message||''));
+ })();
+ try{return await libsLoaded[name]}catch(e){delete libsLoaded[name];throw e}
+}
+function ocrStatus(t){if($('processOrder')?.disabled)$('orderProgress').textContent=t;else if($('processPl')?.disabled)$('plProgress').textContent=t;}
+async function getOcrWorker(){
+ if(ocrWorker)return ocrWorker;
+ if(ocrPromise)return ocrPromise;
+ ocrPromise=(async()=>{
+  ocrStatus('Pripremam lokalni OCR. Prvi put preuzimam modele (hrvatski + engleski)...');
+  await loadLib('Tesseract.js',OCR_CDNS,()=>Boolean(window.Tesseract?.createWorker));
+  const logger=m=>{if(m?.status){const p=Number.isFinite(m.progress)?' '+Math.round(m.progress*100)+'%':'';ocrStatus('Lokalni OCR: '+m.status+p)}};
+  try{ocrWorker=await window.Tesseract.createWorker('hrv+eng',1,{logger});}
+  catch(e){ocrStatus('Hrvatski jezični model nije dostupan. Pokušavam engleski OCR...');
+   try{ocrWorker=await window.Tesseract.createWorker('eng',1,{logger});}
+   catch(err){throw Error('OCR model nije moguće učitati. Provjerite internet i ponovno pokušajte. '+err.message)}}
+  return ocrWorker;
+ })();
+ try{return await ocrPromise}catch(err){ocrPromise=null;throw err}
+}
+async function ocrImage(blob,name){
+ if(!/^image\//i.test(blob.type))throw Error('Neispravan format slike '+name);
+ const worker=await getOcrWorker();ocrStatus('Čitam tekst sa slike: '+name);
+ let bitmap=null,canvas=null,input=blob;
+ try{
+  if('createImageBitmap' in window){
+   bitmap=await createImageBitmap(blob);
+   const maxSide=2600,ratio=Math.min(1,maxSide/Math.max(bitmap.width,bitmap.height));
+   canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));
+   canvas.getContext('2d',{willReadFrequently:true}).drawImage(bitmap,0,0,canvas.width,canvas.height);
+   input=canvas;
+  }
+  const res=await worker.recognize(input);
+  const txt=String(res?.data?.text||'').trim();
+  if(!txt)throw Error('OCR nije pronašao čitljiv tekst u '+name);
+  return txt;
+ }finally{if(bitmap)bitmap.close();if(canvas){canvas.width=1;canvas.height=1}}
+}
+function pdfTextByLines(items){
+ const lines=[];
+ for(const it of items){
+  const txt=String(it.str||'').trim();if(!txt)continue;
+  const y=Number(it.transform?.[5]||0),x=Number(it.transform?.[4]||0);
+  let line=lines.find(l=>Math.abs(l.y-y)<3.5);
+  if(!line){line={y,parts:[]};lines.push(line)}
+  line.parts.push({x,txt});
+ }
+ return lines.sort((a,b)=>b.y-a.y).map(l=>l.parts.sort((a,b)=>a.x-b.x).map(p=>p.txt).join(' ')).join('\n');
+}
+async function ocrPdf(file){
+ await loadLib('PDF.js',PDF_CDNS,()=>Boolean(window.pdfjsLib?.getDocument));
+ const lib=window.pdfjsLib;
+ lib.GlobalWorkerOptions.workerSrc=PDF_WORKER;
+ let doc=null;
+ try{
+  doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  if(doc.numPages>16)throw Error('PDF ima '+doc.numPages+' stranica. Podijelite ga u manje datoteke (do 16 stranica po obradi).');
+  const chunks=[];
+  for(let pageNum=1;pageNum<=doc.numPages;pageNum++){
+   const page=await doc.getPage(pageNum);
+   ocrStatus('PDF '+file.name+' — stranica '+pageNum+'/'+doc.numPages);
+   let pageText='';
+   try{pageText=pdfTextByLines((await page.getTextContent()).items)}catch(e){}
+   // Scanned PDF pages frequently contain no extractable text.
+   if(pageText.replace(/\s/g,'').length<35){
+    const viewport0=page.getViewport({scale:1});
+    const scale=Math.min(2.4,2200/Math.max(viewport0.width,viewport0.height));
+    const vp=page.getViewport({scale});
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.ceil(vp.width));canvas.height=Math.max(1,Math.ceil(vp.height));
+    try{
+     await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;
+     const worker=await getOcrWorker();
+     const res=await worker.recognize(canvas);
+     pageText=String(res?.data?.text||'');
+    }finally{canvas.width=1;canvas.height=1}
+   }
+   if(pageText.trim())chunks.push(pageText.trim());
+   page.cleanup();
+  }
+  const text=chunks.join('\n');
+  if(!text.trim())throw Error('PDF nije dao čitljiv tekst. Možete pokušati screenshot stranice.');
+  return text;
+ }catch(err){if(/password/i.test(err.message))throw Error('PDF je zaključan lozinkom. Otključajte ga prije uvoza.');throw err}
+ finally{if(doc)await doc.destroy().catch(()=>{});}
+}
+async function readFileLocally(file){
+ if(file.type.startsWith('image/')||/\.(png|jpe?g|webp|bmp|gif)$/i.test(file.name))return await ocrImage(file,file.name);
+ if(file.type==='application/pdf'||/\.pdf$/i.test(file.name))return await ocrPdf(file);
+ throw Error('Nepodržana slika/PDF: '+file.name);
+}
+function parseOcrOrders(text){
+ // Discard common Viber screenshot UI lines that otherwise look like a customer name.
+ const trimmed=String(text||'').split(/\r?\n/).filter(x=>!/^\s*(?:viber|poruke|messages|chats|search|pretraga|today|yesterday|danas|jučer|write a message|upišite poruku|type a message|\d{1,2}:\d{2})\s*$/i.test(x.trim())).join('\n');
+ return splitMessages(trimmed).flatMap(x=>parseLocal(x));
+}
+function parseOcrPriceRows(text,origin){
+ const result=[];
+ for(const line of String(text||'').split(/\r?\n/)){
+  let raw=line.trim().replace(/\s{2,}/g,' ');
+  // Price needs explicit decimals (e.g. 4,80 or 4.80) or currency marker.
+  const m=/(?:^|\s|[:;|])(?:€\s*)?(\d{1,5}(?:[.,]\d{2}))\s*(€|EUR)?\s*$/i.exec(raw);
+  if(!m)continue;
+  const price=pval(m[1]);
+  if(price===null||price>100000)continue;
+  const title=raw.slice(0,m.index).replace(/[\s;|:€-]+$/,'').trim();
+  if(title.length<2||/^\s*(?:total|ukupno|sum|pdv|vat|subtotal|popust|discount|rabat)/i.test(title))continue;
+  const explicit=/^\s*(?:šifra\s*[:#]?\s*)?([a-z0-9]+(?:\s+[AB])?)\b/i.exec(title);
+  const code=explicit&&BYCODE.has(explicit[1].toUpperCase())?explicit[1].toUpperCase():'';
+  const matched=findProduct(title,code);
+  if(!matched.product)continue;
+  result.push({raw:title,code:matched.product.code,price,currency:'EUR',confidence:matched.confidence,origin});
+ }
+ return result;
+}
+/* =====================================================================
+   LOCAL LANGUAGE AI: Transformers.js + ONNX Runtime. No API / no inference server.
+   Models are downloaded ONLY after the user taps the download button.
+   Model inference is performed inside the browser on this device (WebGPU/WASM).
+   This is an optional enhancement; the deterministic catalog parser is always the fallback.
+   ===================================================================== */
+const DEVICE_AI_MODELS={
+ qwen:{repo:'onnx-community/Qwen2.5-0.5B-Instruct',name:'Qwen 2.5 0.5B višejezični',size:'oko 483 MB',gpuRequired:true},
+ smol:{repo:'HuggingFaceTB/SmolLM2-135M-Instruct',name:'SmolLM2 135M',size:'oko 118–137 MB',gpuRequired:false}
+};
+let deviceAiPipe=null,deviceAiModel='',deviceAiBusy=false,deviceHasGpu=false,deviceAiError='';
+function aiStatus(text){$('deviceAiStatus').textContent=text;}
+function updateDeviceAiBadge(){
+ const pill=$('aiBadge');if(!pill)return;
+ if(deviceAiPipe){pill.textContent='LLM aktivan · '+(deviceAiModel==='qwen'?'višejezični':'lagani');pill.className='pill green';}
+ else if(deviceAiBusy){pill.textContent='Učitavam AI…';pill.className='pill blue';}
+ else{pill.textContent='OCR aktivan · LLM nije učitan';pill.className='pill gray';}
+}
+async function probeDeviceAi(){
+ let gpu=false,details=[];
+ try{if(navigator.gpu){const adapter=await navigator.gpu.requestAdapter({powerPreference:'high-performance'});gpu=!!adapter;}}catch(e){}
+ deviceHasGpu=gpu;
+ const ram=Number(navigator.deviceMemory)||null;
+ details.push(gpu?'WebGPU: dostupan (AI na grafičkom procesoru)':'WebGPU: nije dostupan');
+ if(ram)details.push('prijavljeno RAM-a: '+ram+' GB');
+ details.push('AI bez API ključa');
+ const box=$('aiDeviceStatus');box.textContent=details.join(' · ');box.classList.toggle('good',gpu);box.classList.toggle('warn',!gpu);
+ if(!gpu){$('deviceModel').value='smol';aiStatus('Veći Qwen model traži WebGPU. Manji model pokušat će raditi na CPU-u (može biti spor). OCR i Excel rade neovisno o AI modelu.');}
+ updateDeviceAiBadge();
+}
+function progressLocalAi(p){
+ if(!p||typeof p!=='object')return;
+ const stage=p.status||'Učitavanje';const fn=p.file||p.name||'';
+ if(typeof p.progress==='number'&&Number.isFinite(p.progress)){
+  $('deviceAiProgress').classList.remove('hide');
+  $('deviceAiProgress').value=Math.max(0,Math.min(100,p.progress));
+  aiStatus(stage+' '+fn+' · '+Math.round(p.progress)+'%');
+ }else if(p.status){aiStatus(stage+(fn?' '+fn:''));}
+}
+async function prepareDeviceAi(){
+ if(deviceAiBusy)return;
+ const requested=$('deviceModel').value,cfg=DEVICE_AI_MODELS[requested];
+ if(!cfg)return;
+ if(requested==='qwen'&&!deviceHasGpu){notice('Višejezični Qwen zahtijeva WebGPU. Odaberite lagani SmolLM2 ili koristite Chrome s WebGPU podrškom.','error');return;}
+ deviceAiBusy=true;$('installDeviceAi').disabled=true;$('deviceModel').disabled=true;$('testDeviceAi').disabled=true;
+ $('deviceAiProgress').value=0;$('deviceAiProgress').classList.remove('hide');updateDeviceAiBadge();
+ try{
+  aiStatus('Preuzimam lokalnu AI biblioteku…');
+  const {pipeline,env}=await import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1');
+  env.allowRemoteModels=true;env.useBrowserCache=true;
+  if(deviceAiPipe&&deviceAiModel!==requested){try{await deviceAiPipe.dispose()}catch(e){}deviceAiPipe=null;deviceAiModel='';}
+  if(!deviceAiPipe){
+   const options={device:deviceHasGpu?'webgpu':'wasm',dtype:deviceHasGpu?'q4f16':'q8',progress_callback:progressLocalAi};
+   deviceAiPipe=await pipeline('text-generation',cfg.repo,options);deviceAiModel=requested;
+  }
+  aiStatus('✓ '+cfg.name+' učitan na ovom uređaju! Model se izvršava lokalno. Spreman za obradu poruka.');
+  $('deviceAiProgress').value=100;
+  $('testDeviceAi').disabled=false;
+  notice('Lokalni jezični AI je učitan. Prepoznavanje narudžbi sada može koristiti model, bez API ključa.','success');
+ }catch(err){deviceAiError=err.message||String(err);aiStatus('Učitavanje AI modela nije uspjelo: '+deviceAiError+' · OCR i Excel i dalje rade.');notice('Lokalni AI se nije mogao učitati: '+deviceAiError,'error');}
+ finally{deviceAiBusy=false;$('installDeviceAi').disabled=false;$('deviceModel').disabled=false;$('testDeviceAi').disabled=!deviceAiPipe;updateDeviceAiBadge();}
+}
+function jsonFromGenerated(text){
+ const t=String(text||'').replace(/```(?:json)?/gi,'').replace(/```/g,'');
+ for(const c of ['[','{']){
+  const a=t.indexOf(c),b=t.lastIndexOf(c==='['?']':'}');
+  if(a<0||b<=a)continue;
+  try{const parsed=JSON.parse(t.slice(a,b+1));return Array.isArray(parsed)?parsed:[parsed];}catch(e){}
+ }
+ return [];
+}
+function sourceSupportsAiItem(original,raw,quantity){
+ const norm=textNorm(raw),all=textNorm(original);
+ if(norm.length<3||!all)return false;
+ const lines=String(original).split(/\r?\n/);
+ const words=norm.split(/\s+/).filter(w=>w.length>=4&&!/^(komada|kom|narudzba|artikl|cijena|datum)$/.test(w));
+ const candidates=lines.filter(line=>{const n=textNorm(line);return n.includes(norm)||(words.length&&words.filter(w=>n.includes(w)).length>=Math.min(2,words.length));});
+ if(!candidates.length||!(Number(quantity)>0))return false;
+ // A model must not introduce a quantity never seen in its source line.
+ return candidates.some(line=>(line.match(/\d+(?:[.,]\d+)?/g)||[]).some(n=>Number(n.replace(',','.'))===Number(quantity)));
+}
+async function localLLMExtract(text){
+ if(!deviceAiPipe)throw Error('AI model nije učitan.');
+ // Keep context small enough for a phone, and demand literal evidence from the source.
+ const clipped=String(text||'').slice(0,3100);
+ const prompt='Extract actual customer purchase order lines from the user text. Return ONLY compact JSON (not markdown): '+
+  '{"customer":"name or empty","items":[{"raw":"EXACT product text copied from the original line","qty":6}],"notes":"delivery notes"}. '+
+  'Use numbers as quantities only if explicitly in the line. Do not invent any item, quantity or customer. Do not infer prices. '+
+  'The text may be Croatian, English, or a Viber screenshot. Do not include totals, greetings or dates as items. '+
+  'If no items return {"customer":"","items":[]}. TEXT:\n'+clipped;
+ const messages=[{role:'system',content:'You are an accurate order extractor. Only output JSON and only facts present in the input.'},{role:'user',content:prompt}];
+ const out=await deviceAiPipe(messages,{max_new_tokens:230,do_sample:false,return_full_text:false});
+ const val=out?.[0]?.generated_text;
+ const completion=Array.isArray(val)?val[val.length-1]?.content:typeof val==='string'?val:JSON.stringify(val||'');
+ return jsonFromGenerated(completion);
+}
+async function parseWithLocalDeviceAi(text,baseline){
+ if(!deviceAiPipe||!$('autoDeviceAi').checked||deviceAiBusy)return baseline;
+ try{
+  $('orderProgress').textContent='Jezični AI na ovom uređaju analizira poruku…';
+  const proposals=await localLLMExtract(text);const verified=[];
+  for(const p of proposals.slice(0,6)){
+   if(!p||!Array.isArray(p.items))continue;
+   const items=[];
+   for(const it of p.items.slice(0,30)){
+    const raw=str(it.raw||it.name||it.product),qty=Number(it.qty);
+    if(!sourceSupportsAiItem(text,raw,qty))continue;
+    const found=findProduct(raw,'');
+    if(!found.product)continue;
+    items.push({raw,qty,code:found.product.code,confidence:Math.min(found.confidence,.82),reason:'Prijedlog AI-a na uređaju; provjeriti'});
+   }
+   if(!items.length)continue;
+   const proposedCust=str(p.customer),cust=(proposedCust&&textNorm(text).includes(textNorm(proposedCust)))?proposedCust:'';
+   verified.push({customer:cust||baseline?.[0]?.customer||'Nepoznati kupac',date:baseline?.[0]?.date||today(),notes:str(p.notes||baseline?.[0]?.notes||''),items});
+  }
+  // Preserve all deterministic rows and prefer AI only if it resolves more VALIDATED products.
+  const validBase=baseline.reduce((n,o)=>n+(o.items||[]).filter(i=>BYCODE.has(i.code)&&i.qty>0).length,0);
+  const validAI=verified.reduce((n,o)=>n+(o.items||[]).filter(i=>BYCODE.has(i.code)&&i.qty>0).length,0);
+  if(validAI>validBase)return verified;
+  // If AI helps identify a previously unknown customer, use it without touching quantities.
+  const aiCust=verified[0]?.customer;
+  if(aiCust&&baseline.length===1&&/^nepoznati kupac$/i.test(baseline[0].customer)&&!/^nepoznati kupac$/i.test(aiCust))baseline[0].customer=aiCust;
+  return baseline;
+ }catch(err){aiStatus('AI analiza nije uspjela ('+(err.message||err)+'). Koristim pouzdanu lokalnu obradu i OCR.');return baseline;}
+}
+async function testDeviceAi(){
+ if(!deviceAiPipe)return notice('Prvo kliknite „Učitaj AI na ovaj uređaj”.','error');
+ const btn=$('testDeviceAi');btn.disabled=true;aiStatus('Testiram stvarni AI odgovor na ovom uređaju…');
+ try{const text='Kupac: Test restoran\n10 x bijela tartufata 90g';const data=await localLLMExtract(text);aiStatus('✓ AI je izvršio test na telefonu. Odgovor: '+JSON.stringify(data).slice(0,240));notice('Lokalni AI se izvršava na uređaju. Testni odgovor prikazan je u AI postavkama.','success');}
+ catch(err){aiStatus('Test nije uspio: '+err.message);notice('AI test nije uspio: '+err.message,'error');}
+ finally{btn.disabled=false;}
+}
+async function processOrder(){
+ const rawText=$('orderText').value.trim(),entries=[...textInbox.map(t=>({type:'text',name:t.label,text:t.text}))];
+ if(rawText)entries.push({type:'text',name:'Tekst iz polja za unos',text:rawText});
+ for(const f of orderQueue)entries.push({type:'file',name:f.name,file:f});
+ if(!entries.length)return notice('Prvo zalijepite Viber poruku ili dodajte datoteku.','error');
+ const btn=$('processOrder'),progress=$('orderProgress'),fallback=$('orderDate').value||today();btn.disabled=true;orderDraft=[];$('orderPreview').innerHTML='';let failures=[],warning=[],count=0,remoteCount=0;
+ try{
+  for(let eIndex=0;eIndex<entries.length;eIndex++){
+   const entry=entries[eIndex];progress.textContent='Obrada '+(eIndex+1)+'/'+entries.length+': '+entry.name;
+   try{
+    let orders=[],srcHash='',aiProvider='';
+    if(entry.type==='text'){
+      srcHash=fingerprint(textNorm(entry.text));
+      orders=splitMessages(entry.text).flatMap(x=>parseLocal(x));
+      if(cloudEnabled()){
+       try{const cloud=await callCloudAi('orders',entry.text);orders=adaptCloudOrders(cloud,fallback);aiProvider=cloud.providerUsed;remoteCount++;}
+       catch(err){warning.push(entry.name+': '+err.message);orders=await parseWithLocalDeviceAi(entry.text,orders);}
+      }else orders=await parseWithLocalDeviceAi(entry.text,orders);
+    }else{
+      const f=entry.file;srcHash=fingerprint(f.name+'|'+f.size+'|'+Array.from(new Uint8Array(await f.slice(0,65536).arrayBuffer())).reduce((h,b)=>Math.imul(h^b,16777619)>>>0,2166136261));
+      if(isTableFile(f))orders=await parseOrderFile(f);
+      else{
+       if(cloudEnabled()&&(/\.pdf$/i.test(f.name)||f.type.startsWith('image/'))){
+        try{const cloud=await callCloudAi('orders','',f);orders=adaptCloudOrders(cloud,fallback);aiProvider=cloud.providerUsed;remoteCount++;entry.extractedText=orders.flatMap(o=>o.items.map(i=>i.raw)).join('\n');}
+        catch(err){warning.push(f.name+': '+err.message);}
+       }
+       if(!orders.length){const extractedText=await readFileLocally(f);entry.extractedText=extractedText;orders=parseOcrOrders(extractedText);orders=await parseWithLocalDeviceAi(extractedText,orders);}
+      }
+    }
+    if(!Array.isArray(orders)||!orders.length)throw Error('Nema prepoznatih stavki narudžbe.');
+    for(const o of orders){const items=(Array.isArray(o.items)?o.items:[]).map(it=>{
+      const raw=str(it.raw||it.nameHr||it.name||''),match=findProduct(raw,it.code),qty=Number(it.qty),conf=Number(it.confidence);
+      const safeCode=match.product?.code||'';
+      const flag=qty>0?'':'Količina nije prepoznata — upišite je ručno';
+      return {raw,code:safeCode,qty:Number.isFinite(qty)&&qty>0?qty:0,confidence:Math.min(match.confidence,Number.isFinite(conf)?Math.max(0,Math.min(1,conf)):match.confidence),reason:flag||match.reason};
+    }).filter(x=>x.raw||x.code);
+    if(!items.length)continue;
+    const cust=str(o.customer||''),cleanCust=/^(?:nepoznati kupac|novi kupac|unknown|not specified)$/i.test(cust)?'':cust;
+    const label=entry.name+(aiProvider?' · '+(aiProvider==='openai'?'ChatGPT':'Gemini'):'');
+    const order={customer:cleanCust,date:dayOf(o.date)?o.date:fallback,notes:str(o.notes||''),items,sourceLabel:label,sourceFingerprint:srcHash,sourceText:(entry.type==='text'?entry.text:(entry.extractedText||'')).slice(0,8000),selected:true};
+    order.duplicate=duplicateReason(order);if(order.duplicate)order.selected=false;
+    if(orderDraft.some(existing=>signatureOrder(existing)===signatureOrder(order))){order.duplicate='Jednaka narudžba nalazi se već u ovom pregledu';order.selected=false;}
+    orderDraft.push(order);count++;
+    }
+   }catch(err){failures.push(entry.name+': '+err.message);}
+  }
+  if(count){renderOrderDraft();notice('Prepoznato '+count+' narudžbi ('+remoteCount+' AI obrada). Obavezno provjerite kupce, šifre i količine.'+(warning.length?' AI zamijenjen lokalnom obradom: '+warning.join(' | '):'')+(failures.length?' Nije obrađeno: '+failures.join(' | '):''),(warning.length||failures.length)?'info':'success');}
+  else notice('Nema prepoznatih narudžbi. '+[...warning,...failures].join(' | '),'error');
+ }catch(err){notice('Greška obrade: '+err.message,'error');}finally{btn.disabled=false;progress.textContent=(warning.length||failures.length)?[...warning,...failures].join(' • '):'';}
+}
+function renderOrderDraft(){
+ const box=$('orderPreview');if(!orderDraft.length){box.innerHTML='';return;}
+ let warn=0,duplicates=0;
+ const cards=orderDraft.map((o,oi)=>{
+  const productIssues=o.items.filter(i=>!i.code||i.qty<=0||i.confidence<.7).length;warn+=productIssues;if(o.duplicate)duplicates++;
+  return '<div class="review-card '+(o.duplicate?'duplicate':productIssues||!o.customer?'needs-review':'')+'">'+
+   '<div class="review-top"><div><strong>📦 Narudžba '+(oi+1)+'</strong><div><small>Izvor: '+esc(o.sourceLabel||'Viber')+'</small></div></div><label class="hstack" style="margin:0"><input type="checkbox" data-draft-select="'+oi+'" '+(o.selected?'checked':'')+'/> Spremiti</label></div>'+
+   (o.duplicate?'<div class="dup-msg">⚠ Mogući duplikat: '+esc(o.duplicate)+'. Za ponovni unos uključite „Spremiti”.</div>':'')+
+   (!o.customer?'<div class="dup-msg">⚠ Nije potvrđen kupac. Odaberite ili upišite kupca.</div>':'')+
+   '<div class="hstack margin-top"><div class="grow" style="min-width:145px"><label>Kupac *</label><input list="knownCustomers" placeholder="Naziv kupca" value="'+esc(o.customer)+'" data-draft-customer="'+oi+'"></div><div style="width:147px"><label>Datum narudžbe</label><input type="date" value="'+esc(o.date)+'" data-draft-date="'+oi+'"></div></div>'+
+   '<div class="field margin-top"><label>Napomena / dostava</label><input value="'+esc(o.notes||'')+'" placeholder="Npr. Dostava do 10:00" data-draft-notes="'+oi+'"></div>'+
+   o.items.map((i,ii)=>'<div class="review-item"><div><div class="raw">Iz poruke: '+esc(i.raw||'nema')+'</div>'+
+   '<label>Artikl i šifra</label><select data-draft-code="'+oi+'" data-ii="'+ii+'">'+productsOptions(i.code,true)+'</select>'+
+   ((!i.code||i.confidence<.7)?'<div class="warn">⚠ '+(!i.code?'Nije prepoznat artikl.':'Provjerite veličinu i varijantu proizvoda.')+'</div>':'')+
+   '</div><div><label>Količina *</label><input type="number" step="any" min="0" value="'+esc(i.qty||'')+'" placeholder="Obvezno" data-draft-qty="'+oi+'" data-ii="'+ii+'"></div><div class="split"><span class="pill '+(i.confidence>=.8?'green':i.confidence>=.55?'':'red')+'">'+Math.round(i.confidence*100)+'%</span><button class="btn-red btn-small" data-remove-draftitem="'+oi+'" data-ii="'+ii+'" title="Ukloni stavku">✕</button></div></div>').join('')+
+   '<button class="btn-small margin-top" data-add-draftitem="'+oi+'">+ Dodaj proizvod</button>'+
+   (o.sourceText?'<details class="ocr-correction"><summary>📝 Izvorni tekst / OCR (pregled i ispravak)</summary><textarea rows="5" data-ocr-text="'+oi+'">'+esc(o.sourceText)+'</textarea><button type="button" class="btn-small btn-gold" data-reprocess-ocr="'+oi+'">Ponovno prepoznaj iz ispravljenog teksta</button><p class="tiny muted">Za ovaj zapis ponovno izračunava šifre i količine. Potvrdite ih prije spremanja.</p></details>':'')+'</div>';
+ }).join('');
+ box.innerHTML='<div class="card" style="border-top:4px solid var(--green)"><div class="cardhead"><div><h2>2. Provjerite prepoznate narudžbe</h2><p class="subline">'+orderDraft.length+' narudžbi · '+warn+' stavki za provjeru · '+duplicates+' mogućih duplikata</p></div></div><p class="tiny muted">Zadržani su izvor i prepoznati podaci. Nepoznati kupac, šifra ili količina moraju se ispraviti prije spremanja.</p>'+cards+
+ '<div class="review-save"><button class="btn-green" id="saveDraft">✓ Spremi odabrane narudžbe</button><button id="discardDraft" class="btn-red">Odustani</button></div></div>';
+}
+function saveOrderDraft(){
+ const selected=orderDraft.filter(o=>o.selected);if(!selected.length)return notice('Nijedna narudžba nije označena. Označite narudžbe koje želite spremiti.','error');
+ for(const o of selected){if(!str(o.customer)||/^(?:nepoznati|novi kupac|unknown)/i.test(str(o.customer)))return notice('Za narudžbu iz „'+o.sourceLabel+'” unesite stvarni naziv kupca.','error');if(!dayOf(o.date))return notice('Ispravite datum narudžbe.','error');if(!o.items.length)return notice('Narudžba mora sadržavati barem jedan proizvod.','error');for(const i of o.items){if(!BYCODE.has(i.code))return notice('Odaberite točnu šifru artikla u svim označenim narudžbama.','error');if(!(Number(i.qty)>0))return notice('Upišite pozitivnu količinu za svaku stavku.','error');}}
+ let duplicates=0;for(const o of selected){if(duplicateReason(o))duplicates++;}
+ if(duplicates&&!confirm('Odabrano je '+duplicates+' narudžbi koje izgledaju kao duplikati. Svejedno ih spremiti?'))return;
+ for(const o of selected){const pl=matchCustomer(o.customer),plid=pl?.id||defaultPl().id;state.orders.unshift({id:uid('NAR'),customer:o.customer,date:o.date,day:dayOf(o.date),notes:o.notes||'',sourceLabel:o.sourceLabel||'',sourceFingerprint:o.sourceFingerprint||'',sourceText:o.sourceText||'',signature:signatureOrder(o),importedAt:now(),priceListId:plid,items:o.items.map(i=>({id:uid('it'),code:i.code,nameHr:BYCODE.get(i.code).name,qty:Number(i.qty),unitPrice:getPrice(i.code,plid)}))});}
+ const n=selected.length;orderDraft=[];orderQueue=[];textInbox=[];$('orderText').value='';save();render();renderOrderDraft();selectTab('orders');notice('Spremljeno '+n+' narudžbi! Baza i Excel izvoz su ažurirani.','success');
+}
+
+function parseCsv(text){const input=text.replace(/^\uFEFF/,'');const first=input.split(/\r?\n/).find(x=>x.trim())||'';const sep=(first.match(/;/g)||[]).length>=(first.match(/,/g)||[]).length?';':',';const rows=[];let field='',row=[],quoted=false;for(let i=0;i<input.length;i++){const c=input[i];if(c==='"'){if(quoted&&input[i+1]==='"'){field+='"';i++;}else quoted=!quoted;}else if(c===sep&&!quoted){row.push(field.trim());field='';}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&input[i+1]==='\n')i++;row.push(field.trim());if(row.some(x=>x!==''))rows.push(row);row=[];field='';}else field+=c;}row.push(field.trim());if(row.some(x=>x!==''))rows.push(row);return rows;}
+function parsePriceCsv(text){const rows=parseCsv(text);if(!rows.length)return [];const hdr=rows[0].map(textNorm);const codeIdx=hdr.findIndex(x=>/sifra|sku|code/.test(x)),nameIdx=hdr.findIndex(x=>/proizvod|naziv|product|description/.test(x)),priceIdx=hdr.findIndex(x=>/cijena|price|exw|eur/.test(x));const header=codeIdx>=0||priceIdx>=0||nameIdx>=0;return rows.slice(header?1:0).map(cols=>{const code=header&&codeIdx>=0?cols[codeIdx]:cols[0];const raw=header&&nameIdx>=0?cols[nameIdx]:(cols.length>2?cols[1]:code);const rawPrice=header&&priceIdx>=0?cols[priceIdx]:cols[cols.length-1];const m=findProduct(raw,code);return {raw:String(raw||''),code:m.product?.code||'',price:pval(rawPrice),confidence:m.confidence,currency:'EUR'};}).filter(x=>x.price!==null||x.raw);}
+async function processPriceList(){
+ if(!plQueue.length)return notice('Dodajte PDF, fotografiju ili CSV cjenik.','error');
+ const btn=$('processPl');btn.disabled=true;$('plProgress').textContent='Pripremam lokalnu obradu…';priceDraft=[];$('plPreview').innerHTML='';const fails=[];
+ try{
+  for(let idx=0;idx<plQueue.length;idx++){
+   const f=plQueue[idx];$('plProgress').textContent='Obrađujem '+(idx+1)+'/'+plQueue.length+': '+f.name;
+   try{
+    if(/\.csv$/i.test(f.name)||f.type==='text/csv'){
+     priceDraft.push(...parsePriceCsv(await f.text()).map(x=>({...x,origin:'CSV · '+f.name})));
+    }else{
+     let cloudRows=[];
+     if(cloudEnabled()&&(/\.pdf$/i.test(f.name)||f.type.startsWith('image/'))){
+      try{const ai=await callCloudAi('prices','',f);cloudRows=cloudPriceRows(ai,f.name);}
+      catch(err){fails.push(f.name+' (AI): '+err.message);}
+     }
+     if(cloudRows.length)priceDraft.push(...cloudRows);
+     else{const raw=await readFileLocally(f);priceDraft.push(...parseOcrPriceRows(raw,f.name));}
+    }
+   }catch(err){fails.push(f.name+': '+err.message)}
+  }
+  if(!priceDraft.length)throw Error('Nijedna cijena nije prepoznata. '+fails.join(' | ')+' Provjerite dokument i unesite cijene ručno ako je potrebno.');
+  priceDraft.forEach(r=>r.selected=Boolean(r.code&&r.price!==null&&r.currency==='EUR'&&r.confidence>=.7));
+  renderPriceDraft();
+  notice('Prepoznato '+priceDraft.length+' mogućih cijena. OBVEZNO provjerite izvornu valutu, šifru i iznos prije uvoza. '+(fails.length?'Nisu obrađene datoteke: '+fails.join(' | '):''),fails.length?'info':'success');
+ }catch(err){notice(err.message,'error')}finally{btn.disabled=false;$('plProgress').textContent='';}
+}
+function renderPriceDraft(){if(!priceDraft.length){$('plPreview').innerHTML='';return;}$('plPreview').innerHTML='<div class="preview"><h3>Pregled cijena prije uvoza ('+priceDraft.length+')</h3><p class="tiny muted mb">Označene stavke s valutom EUR mogu se spremiti. OCR nije jamstvo ispravne cijene. Provjerite sve iznose — postojeće cijene bit će zamijenjene za odabrane stavke.</p><div class="tablewrap"><table><thead><tr><th>Uvoz</th><th>Izvorni naziv</th><th>Šifra / proizvod</th><th>Cijena €</th><th>Pouzdanost</th></tr></thead><tbody>'+priceDraft.map((r,i)=>'<tr><td><input aria-label="Uvesti red" type="checkbox" data-dprice-check="'+i+'" '+(r.selected?'checked':'')+'></td><td>'+esc(r.raw)+'<div class="tiny muted">'+esc(r.origin)+'</div></td><td><select style="min-width:185px" data-dprice-code="'+i+'">'+productsOptions(r.code,true)+'</select></td><td><input class="numinput" type="number" step=".01" min="0" value="'+(r.price??'')+'" data-dprice-value="'+i+'"><div class="tiny muted">'+esc(r.currency)+'</div></td><td><span class="pill '+(r.confidence<.65?'red':'green')+'">'+Math.round(r.confidence*100)+'%</span></td></tr>').join('')+'</tbody></table></div><div class="hstack margin-top"><button id="savePriceDraft" class="btn-green">Primijeni odabrane cijene</button><button id="discardPriceDraft">Odustani</button></div></div>'}
+function savePriceDraft(){const p=getPl(selectedPl);if(!p)return;let count=0;for(const x of priceDraft){if(!x.selected)continue;if(!BYCODE.has(x.code)){return notice('Provjerite šifru označene stavke.','error')}if(!validPrice(x.price))return notice('Provjerite cijenu označene stavke.','error');if(x.currency!=='EUR')return notice('Cijene u drugim valutama ne mogu se uvesti bez ručne konverzije u EUR.','error');}for(const x of priceDraft){if(x.selected){p.prices[x.code]={price:Number(x.price),source:'Uvoz: '+x.origin.slice(0,55),updatedAt:now()};count++;}}if(!count)return notice('Nijedna cijena nije odabrana za uvoz.','error');priceDraft=[];plQueue.length=0;$('plPreview').innerHTML='';save();render();notice('Uvezeno '+count+' cijena u cjenik '+p.customerName+'.','success');}
+function backup(){download(new Blob([JSON.stringify({version:2,createdAt:new Date().toISOString(),data:state},null,2)],{type:'application/json'}),'Prodan_Tartufi_Backup_'+today()+'.json');notice('JSON sigurnosna kopija preuzeta.','success');}
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{a.remove();URL.revokeObjectURL(url)},1200);}
+function rowsOrders(){const a=[['ID narudžbe','Kupac','Datum','Dan','Cjenik','Šifra','Proizvod (HR)','Količina','Jed. cijena EUR','Ukupno EUR','Napomena','Izvor (Viber/datoteka)','Uvezeno']];const b=[['ID','Kupac','Datum','Dan','Cjenik','Broj stavki','Ukupno kom','Ukupno EUR','Stavki bez cijene','Napomena','Izvor','Uvezeno']];for(const o of state.orders){const pl=getPl(o.priceListId),t=totals(o);b.push([o.id,o.customer,o.date,dayOf(o.date),pl?.customerName||'',o.items.length,t.count,+t.value.toFixed(2),t.missing,o.notes||'',o.sourceLabel||'',o.importedAt||'']);for(const i of o.items){const known=validPrice(i.unitPrice);a.push([o.id,o.customer,o.date,dayOf(o.date),pl?.customerName||'',String(i.code),i.nameHr,Number(i.qty),known?+Number(i.unitPrice).toFixed(2):'',known?+lineSum(i).toFixed(2):'',o.notes||'',o.sourceLabel||'',o.importedAt||'']);}}return [{name:'Stavke narudzbi',rows:a},{name:'Sažetak narudzbi',rows:b}];}
+function rowsDb(){return [{name:'Cijene po kupcu',rows:[['Kupac','Šifra','Proizvod HR','Cijena EUR','Izvor','Ažurirano'],...databaseRows().map(r=>[r.customer,String(r.code),r.name,validPrice(r.price)?+Number(r.price).toFixed(2):'',r.source||'',r.updatedAt||''])]}];}
+const xml=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c])).replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g,'');
+function makeSheet(rows){return '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'+rows.map((r,ri)=>'<row r="'+(ri+1)+'">'+r.map((v,ci)=>{const ref=colName(ci)+(ri+1);return typeof v==='number'&&Number.isFinite(v)?'<c r="'+ref+'"><v>'+v+'</v></c>':'<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+xml(v)+'</t></is></c>';}).join('')+'</row>').join('')+'</sheetData></worksheet>';}
+function colName(i){let s='';do{s=String.fromCharCode(65+i%26)+s;i=Math.floor(i/26)-1}while(i>=0);return s;}
+function crc32(bytes){let crc=0xffffffff;for(const b of bytes){crc^=b;for(let n=0;n<8;n++)crc=(crc>>>1)^((crc&1)?0xedb88320:0);}return (crc^0xffffffff)>>>0;}
+function zipFiles(entries){let out=[],central=[],offset=0;const u16=(dv,o,v)=>dv.setUint16(o,v,true),u32=(dv,o,v)=>dv.setUint32(o,v,true);for(const [name,content] of entries){const nm=enc.encode(name),bytes=enc.encode(content),crc=crc32(bytes);const h=new Uint8Array(30+nm.length),v=new DataView(h.buffer);u32(v,0,0x04034b50);u16(v,4,20);u16(v,6,0x0800);u16(v,8,0);u32(v,14,crc);u32(v,18,bytes.length);u32(v,22,bytes.length);u16(v,26,nm.length);h.set(nm,30);out.push(h,bytes);const c=new Uint8Array(46+nm.length),cv=new DataView(c.buffer);u32(cv,0,0x02014b50);u16(cv,4,20);u16(cv,6,20);u16(cv,8,0x0800);u32(cv,16,crc);u32(cv,20,bytes.length);u32(cv,24,bytes.length);u16(cv,28,nm.length);u32(cv,42,offset);c.set(nm,46);central.push(c);offset+=h.length+bytes.length;}
+const centralSize=central.reduce((x,a)=>x+a.length,0),end=new Uint8Array(22),e=new DataView(end.buffer);u32(e,0,0x06054b50);u16(e,8,entries.length);u16(e,10,entries.length);u32(e,12,centralSize);u32(e,16,offset);return new Blob([...out,...central,end],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
+function xlsx(sheets){const types='<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+sheets.map((s,i)=>'<Override PartName="/xl/worksheets/sheet'+(i+1)+'.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>').join('')+'</Types>';const rootrels='<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';const work='<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+sheets.map((s,i)=>'<sheet name="'+xml(s.name.slice(0,31))+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>').join('')+'</sheets></workbook>';const rels='<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>'<Relationship Id="rId'+(i+1)+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet'+(i+1)+'.xml"/>').join('')+'</Relationships>';return zipFiles([['[Content_Types].xml',types],['_rels/.rels',rootrels],['xl/workbook.xml',work],['xl/_rels/workbook.xml.rels',rels],...sheets.map((s,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',makeSheet(s.rows)])]);}
+function csv(sheets){const rows=sheets[0].rows;return '\uFEFF'+rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(';')).join('\r\n');}
+function exportOrders(type){if(!state.orders.length)return notice('Nema narudžbi za izvoz.','error');const sheets=rowsOrders();download(type==='csv'?new Blob([csv(sheets)],{type:'text/csv;charset=utf-8'}):xlsx(sheets),'Prodan_Tartufi_Narudzbe_'+today()+'.'+(type==='csv'?'csv':'xlsx'));notice('Narudžbe su izvezene '+(type==='csv'?'u CSV':'u stvarni Excel .xlsx s dva lista')+'.','success');}
+function exportDb(type){const sheets=rowsDb();download(type==='csv'?new Blob([csv(sheets)],{type:'text/csv;charset=utf-8'}):xlsx(sheets),'Prodan_Tartufi_Cjenici_'+today()+'.'+(type==='csv'?'csv':'xlsx'));notice('Baza cijena je izvezena.','success');}
+function dropBind(dropId,inputId,queue,allowCsv,renderId){const dz=$(dropId),inp=$(inputId);function add(files){let count=0;for(const f of Array.from(files)){const ok=f.type.startsWith('image/')||f.type==='application/pdf'||/\.pdf$/i.test(f.name)||(allowCsv&&/\.csv$/i.test(f.name));if(ok){queue.push(f);count++;}}renderFiles(queue,renderId);if(!count)notice('Odabrani format nije podržan.','error');}
+ dz.addEventListener('click',()=>inp.click());dz.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();inp.click();}});dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('drag')});dz.addEventListener('dragleave',()=>dz.classList.remove('drag'));dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('drag');add(e.dataTransfer.files)});inp.addEventListener('change',e=>{add(e.target.files);inp.value=''});$(renderId).addEventListener('click',e=>{const btn=e.target.closest('[data-remove]');if(btn){e.stopPropagation();queue.splice(Number(btn.dataset.remove),1);renderFiles(queue,renderId);}})}
+/* =====================================================================
+   V5 VIBER INBOX: local OCR, clipboard, Excel and duplicates
+   ===================================================================== */
+let textInbox=[];
+const orderFileRx=/\.(png|jpe?g|webp|gif|bmp|heic|heif|pdf|xlsx|xlsm|xls|csv|tsv|txt)$/i;
+const fingerprint=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0')};
+const isTableFile=f=>/\.(xlsx|xlsm|xls|csv|tsv|txt)$/i.test(f.name);
+const typetag=f=>/\.pdf$/i.test(f.name)?'PDF':/\.(xlsx|xlsm)$/i.test(f.name)?'XLSX':/\.xls$/i.test(f.name)?'XLS':/\.(csv|tsv)$/i.test(f.name)?'CSV':/\.txt$/i.test(f.name)?'TXT':'SLIKA';
+function updateInbox(){
+ const length=textInbox.length+orderQueue.length+($('orderText').value.trim()?1:0);
+ $('inboxCount').textContent=length;$('processCount').textContent=length?'('+length+')':'';
+ $('clearInbox').disabled=!textInbox.length&&!orderQueue.length&&!$('orderText').value.trim();
+ const rows=[...textInbox.map((t,i)=>'<div class="inbox-item"><span class="pill green">TEKST</span><div class="meta"><strong>'+esc(t.label)+'</strong><small>'+esc(t.text.replace(/\s+/g,' ').slice(0,130))+'</small></div><button class="btn-red btn-small" data-remove-text="'+i+'" aria-label="Ukloni poruku">✕</button></div>'),...orderQueue.map((f,i)=>'<div class="inbox-item"><span class="pill '+(/pdf/i.test(typetag(f))?'red':'blue')+'">'+typetag(f)+'</span><div class="meta"><strong>'+esc(f.name)+'</strong><small>'+(f.size/1024).toFixed(0)+' KB</small></div><button class="btn-red btn-small" data-remove-file="'+i+'" aria-label="Ukloni datoteku">✕</button></div>')];
+ $('inboxList').innerHTML=rows.length?rows.join(''):'<p class="muted tiny">Prazno. Kopirajte poruku iz Vibera ili dodajte dokument.</p>';
+}
+function updateCounters(){
+ const qty=state.orders.reduce((s,o)=>s+(o.items||[]).reduce((t,i)=>t+(Number(i.qty)||0),0),0);
+ $('heroCount').textContent=state.orders.length+' spremljenih';$('statOrders').textContent=state.orders.length;
+ $('statQty').textContent=qty.toLocaleString('hr-HR');$('statWarnings').textContent=state.orders.filter(o=>o.items.some(i=>!validPrice(i.unitPrice))).length;
+ $('knownCustomers').innerHTML=state.priceLists.filter(p=>!p.isDefault).map(p=>'<option value="'+esc(p.customerName)+'"></option>').join('');
+}
+function addTextEntry(text,label){text=String(text||'').trim();if(!text)return false;textInbox.push({text,label:label||'Viber poruka '+(textInbox.length+1)});updateInbox();return true;}
+function addOrderFiles(files){let n=0;for(const file of Array.from(files||[])){if(!orderFileRx.test(file.name)&&!file.type.startsWith('image/')){notice('Format '+file.name+' nije podržan.','error');continue;}if(file.size>25*1024*1024){notice('Datoteka je prevelika (25 MB): '+file.name,'error');continue;}orderQueue.push(file);n++;}updateInbox();if(n)notice('Dodano '+n+' datoteka u ulazni sandučić.','info')}
+function bindOrderDrop(){const drop=$('orderDrop'),input=$('orderFiles');$('chooseOrderFiles').onclick=()=>input.click();$('cameraOrder').onclick=()=>$('orderCameraInput').click();drop.onclick=()=>input.click();drop.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();input.click()}};drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');addOrderFiles(e.dataTransfer.files)};input.onchange=e=>{addOrderFiles(e.target.files);e.target.value=''};$('orderCameraInput').onchange=e=>{addOrderFiles(e.target.files);e.target.value=''};}
+async function readClipboardToInbox(){
+ try{
+   if(navigator.clipboard?.read){const clips=await navigator.clipboard.read();let count=0;for(const item of clips){const imageType=item.types.find(t=>t.startsWith('image/'));if(imageType){const blob=await item.getType(imageType);const ext=imageType.split('/')[1]||'png';addOrderFiles([new File([blob],'Viber_screenshot_'+Date.now()+'.'+ext,{type:imageType})]);count++;}else if(item.types.includes('text/plain')){const blob=await item.getType('text/plain');if(addTextEntry(await blob.text(),'Viber · kopirana poruka'))count++;}}if(count){notice('Uvezeno '+count+' stavki iz međuspremnika.','success');return;}}
+   if(navigator.clipboard?.readText){const text=await navigator.clipboard.readText();if(addTextEntry(text,'Viber · kopirana poruka')){notice('Tekst iz Vibera dodan.','success');return;}}
+ }catch(e){/* Permissions on file:// or denied clipboard: use manual paste below */}
+ $('orderText').focus();notice('Preglednik nije omogućio čitanje međuspremnika. Držite prst na tekstualnom polju i odaberite „Zalijepi”, zatim „+ Dodaj poruku”.','info');
+}
+/* Native XLSX reader: ZIP central directory + browser decompression. No CDN. */
+async function unzipExcel(file){
+ const b=await file.arrayBuffer(),view=new DataView(b),bytes=new Uint8Array(b),dec=new TextDecoder('utf-8');let footer=-1;
+ for(let p=b.byteLength-22;p>=Math.max(0,b.byteLength-65557);p--)if(view.getUint32(p,true)===0x06054b50){footer=p;break}
+ if(footer<0)throw Error('Excel datoteka nije valjani XLSX ZIP. Stariji .xls treba spremiti kao .xlsx.');
+ let entries=view.getUint16(footer+10,true),offset=view.getUint32(footer+16,true);const output=new Map();
+ if(entries>1000)throw Error('Previše datoteka unutar Excel dokumenta.');
+ for(let i=0;i<entries;i++){
+   if(view.getUint32(offset,true)!==0x02014b50)throw Error('Pogrešna struktura XLSX datoteke.');
+   const method=view.getUint16(offset+10,true),compressed=view.getUint32(offset+20,true),uncompressed=view.getUint32(offset+24,true),namelen=view.getUint16(offset+28,true),extra=view.getUint16(offset+30,true),comment=view.getUint16(offset+32,true),local=view.getUint32(offset+42,true);
+   const name=dec.decode(bytes.slice(offset+46,offset+46+namelen));offset+=46+namelen+extra+comment;
+   if(!(/^xl\/(sharedStrings\.xml|workbook\.xml|_rels\/workbook\.xml\.rels|worksheets\/[^/]+\.xml)$/i).test(name))continue;
+   if(uncompressed>20*1024*1024)throw Error('Excel list prevelik.');
+   if(view.getUint32(local,true)!==0x04034b50)throw Error('Pogrešna ZIP adresa.');
+   const start=local+30+view.getUint16(local+26,true)+view.getUint16(local+28,true),dat=bytes.slice(start,start+compressed);
+   let extracted;if(method===0)extracted=dat;else if(method===8){if(typeof DecompressionStream!=='function')throw Error('Ovaj preglednik ne podržava XLSX raspakiravanje. Pokušajte u Chromeu ili izvezite CSV.');const stream=new Blob([dat]).stream().pipeThrough(new DecompressionStream('deflate-raw'));extracted=new Uint8Array(await new Response(stream).arrayBuffer());}else throw Error('Nepodržana ZIP kompresija.');
+   output.set(name,dec.decode(extracted));
+ }
+ return output;
+}
+function loadXml(src,label){const doc=new DOMParser().parseFromString(src,'application/xml');if(doc.getElementsByTagName('parsererror').length)throw Error('Neispravan Excel XML: '+label);return doc;}
+const nodes=(el,tag)=>Array.from(el.getElementsByTagNameNS('*',tag));
+function valueOfCell(cell,shared){const typ=cell.getAttribute('t');if(typ==='inlineStr')return nodes(cell,'t').map(x=>x.textContent).join('');const raw=nodes(cell,'v')[0]?.textContent||'';if(typ==='s')return shared[+raw]||'';if(typ==='b')return raw==='1'?'DA':'NE';return raw;}
+function cellCol(ref){let n=0;for(const c of (String(ref||'').match(/^[A-Z]+/i)?.[0]||''))n=n*26+(c.toUpperCase().charCodeAt(0)-64);return n-1;}
+async function readXlsx(file){const zip=await unzipExcel(file),shared=[];if(zip.has('xl/sharedStrings.xml')){const doc=loadXml(zip.get('xl/sharedStrings.xml'),'sharedStrings');for(const si of nodes(doc,'si'))shared.push(nodes(si,'t').map(x=>x.textContent).join(''));}
+ const keys=[...zip.keys()].filter(n=>/^xl\/worksheets\/[^/]+\.xml$/i.test(n)).sort();const sheets=[];for(const key of keys){const doc=loadXml(zip.get(key),key),rows=[];for(const row of nodes(doc,'sheetData').flatMap(x=>nodes(x,'row'))){const cols=[];for(const c of nodes(row,'c')){const ix=cellCol(c.getAttribute('r'));if(ix>=0&&ix<200)cols[ix]=valueOfCell(c,shared);}if(cols.some(x=>String(x||'').trim()))rows.push(cols.map(x=>String(x??'')));}if(rows.length)sheets.push({name:key.split('/').pop(),rows});}if(!sheets.length)throw Error('Excel ne sadrži čitljive retke.');return sheets;}
+async function readLegacyXml(file){const raw=await file.text();if(!raw.trim().startsWith('<'))throw Error('Stari binarni .xls format ne može se pouzdano pročitati lokalno. Otvorite ga u Excelu i spremite kao .xlsx ili CSV.');const doc=loadXml(raw,file.name),rows=[];for(const row of nodes(doc,'Row')){const vals=[];let col=0;for(const c of nodes(row,'Cell')){const idx=Number(c.getAttribute('ss:Index')||c.getAttribute('Index'));if(idx>0)col=idx-1;vals[col++]=nodes(c,'Data')[0]?.textContent||'';}if(vals.some(x=>String(x||'').trim()))rows.push(vals);}if(!rows.length)throw Error('XLS XML nema prepoznatljivih redaka.');return [{name:file.name,rows}];}
+const str=s=>String(s==null?'':s).trim();
+function orderDateFromExcel(value,fallback){const raw=str(value),n=Number(raw);if(raw&&/^\d{5}(?:\.\d+)?$/.test(raw)&&n>25000&&n<90000){const d=new Date(Date.UTC(1899,11,30)+Math.round(n)*86400000);return d.toISOString().slice(0,10)}return parsedDate(raw,fallback)}
+function splitMessages(text){const txt=str(text);const parts=txt.split(/(?=^\s*(?:kupac|customer|klijent|naručitelj|narucitelj)\s*[:\-])/gmi).map(x=>x.trim()).filter(Boolean);return parts.length>1?parts:[txt];}
+function excelToOrders(rows,source){
+ const validRows=rows.map(r=>r.map(str)).filter(r=>r.some(Boolean));if(!validRows.length)return [];
+ const normalizeHeader=x=>textNorm(x).replace(/\s+/g,' ');
+ const testHeader=(r)=>r.map(normalizeHeader);
+ let hdr=-1, cols={};for(let i=0;i<Math.min(validRows.length,18);i++){const h=testHeader(validRows[i]);const get=re=>h.findIndex(t=>re.test(t));const qty=get(/^(kolicina|qty|quantity|naruceno|naručeno|kom|pcs|broj kom)/),prod=get(/^(naziv|proizvod|artikl|product|description|opis)/),code=get(/^(sifra|sku|code|kod|sifra artikla)/);if(qty>=0&&(prod>=0||code>=0)){hdr=i;cols={qty,prod,code,customer:get(/^(kupac|customer|klijent|komitent|primatelj)/),date:get(/^(datum|date)/),note:get(/^(napomena|note)/)};break;}}
+ let results=[];
+ if(hdr>=0){const groups=new Map();for(const r of validRows.slice(hdr+1)){const qty=Number(str(r[cols.qty]).replace(',','.'));if(!Number.isFinite(qty)||qty<=0)continue;const raw=str(r[cols.prod]),code=str(r[cols.code]);if(!raw&&!code)continue;const customer=str(r[cols.customer])||'Nepoznati kupac',date=orderDateFromExcel(r[cols.date],$('orderDate').value||today());const key=customer+'|'+date;let g=groups.get(key);if(!g){g={customer,date,notes:[],items:[]};groups.set(key,g);}const m=findProduct(raw,code);g.items.push({raw:raw||code,code:m.product?.code||'',qty,confidence:m.confidence,reason:m.reason});if(cols.note>=0&&str(r[cols.note]))g.notes.push(str(r[cols.note]));}
+ results=[...groups.values()].map(g=>({customer:g.customer,date:g.date,notes:[...new Set(g.notes)].join(' | '),items:g.items}));if(!results.length)throw Error('Excel tablica nema naručenih količina. Provjerite stupce „Šifra/Proizvod” i „Količina”.');
+ }else{
+ // Simpler Excel sheets without column headers: rows like 4806 | 12, 4819 | oil | 4
+ const guessItems=[];let cust='Nepoznati kupac',date=$('orderDate').value||today();for(const r of validRows){if(r.length===1&&/^(kupac|customer)\s*:/i.test(r[0])){cust=r[0].split(':').slice(1).join(':').trim();continue;}const cells=r.filter(Boolean);if(!cells.length)continue;let qty=null,raw='',code='';const sku=BYCODE.get(cells[0].toUpperCase());if(sku&&cells.length>1){code=sku.code;const last=cells.slice(1).reverse().find(x=>/^\d+(?:[.,]\d+)?$/.test(x));if(last)qty=Number(last.replace(',','.'));raw=cells.slice(1).find(x=>/[a-zčćžšđ]{3,}/i.test(x))||sku.name;}else if(cells.length>=2&&/^\d+(?:[.,]\d+)?$/.test(cells[0])){qty=Number(cells[0].replace(',','.'));raw=cells[1];}else{const parsed=extractQty(cells.join(' '));if(parsed.qty!==null){qty=parsed.qty;raw=parsed.raw;}}
+ if(qty!==null&&qty>0){const m=findProduct(raw,code);guessItems.push({raw,code:m.product?.code||'',qty,confidence:m.confidence,reason:m.reason});}}
+ if(guessItems.length)results=[{customer:cust,date,notes:'',items:guessItems}];else{const plain=validRows.map(r=>r.filter(Boolean).join(' ')).join('\n');results=/^(?:kupac|customer)\s*:/im.test(plain)?splitMessages(plain).flatMap(t=>parseLocal(t)):[];}
+ }
+ return results.filter(o=>o.items.length);
+}
+async function parseOrderFile(file){const name=file.name.toLowerCase();
+ if(/\.(xlsx|xlsm)$/.test(name)){const parsed=(await readXlsx(file)).flatMap(s=>excelToOrders(s.rows,file.name+' · '+s.name));if(!parsed.length)throw Error('Nema tablice narudžbi sa šifrom/proizvodom i količinom.');return parsed;}
+ if(/\.xls$/.test(name))return (await readLegacyXml(file)).flatMap(s=>excelToOrders(s.rows,file.name+' · '+s.name));
+ if(/\.(csv|tsv)$/.test(name)){const raw=await file.text();const rows=/\.tsv$/i.test(name)?raw.split(/\r?\n/).map(r=>r.split('\t')):parseCsv(raw);return excelToOrders(rows,file.name);}
+ if(/\.txt$/.test(name))return splitMessages(await file.text()).flatMap(t=>parseLocal(t));
+ throw Error('Za ovaj format datoteke koristite lokalnu OCR obradu.');
+}
+function signatureOrder(o){return fingerprint([textNorm(o.customer),o.date,(o.items||[]).map(i=>String(i.code||'')+':'+Number(i.qty)).sort().join('|')].join('::'))}
+function duplicateReason(o){const sig=signatureOrder(o);return state.orders.some(x=>o.sourceFingerprint&&x.sourceFingerprint===o.sourceFingerprint)?'Isti izvor već je spremljen':state.orders.some(x=>signatureOrder(x)===sig)?'Narudžba s istim kupcem, datumom i količinama već postoji':'';}
+function initViberEvents(){
+ $('addTextToInbox').onclick=()=>{if(addTextEntry($('orderText').value,'Viber · ručno zalijepljen tekst')){$('orderText').value='';updateInbox();notice('Poruka dodana u sandučić.','success')}else notice('Prvo unesite tekst.','error')};
+ $('clipboardBtn').onclick=readClipboardToInbox;
+ $('orderText').addEventListener('input',updateInbox);
+ $('inboxList').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.removeText!==undefined)textInbox.splice(+b.dataset.removeText,1);if(b.dataset.removeFile!==undefined)orderQueue.splice(+b.dataset.removeFile,1);updateInbox();};
+ $('clearInbox').onclick=()=>{if(!textInbox.length&&!orderQueue.length&&!$('orderText').value.trim())return;textInbox=[];orderQueue=[];$('orderText').value='';updateInbox()};
+ document.addEventListener('paste',e=>{const clips=e.clipboardData?.items;if(!clips)return;const images=Array.from(clips).filter(it=>it.type.startsWith('image/'));if(images.length){e.preventDefault();const files=images.map((it,i)=>{const f=it.getAsFile();return new File([f],'Viber_screenshot_'+Date.now()+'_'+i+'.png',{type:f.type||'image/png'});});addOrderFiles(files);notice('Slika iz međuspremnika dodana u sandučić.','success');}});
+ updateInbox();updateCounters();
+}
+
+
+async function restoreSharedInbox(){
+ if(!('indexedDB' in window)||!/share_received=1/.test(location.search))return;
+ try{
+  const db=await new Promise((resolve,reject)=>{const req=indexedDB.open('prodan-share-inbox-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('shares',{keyPath:'id'});req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)});
+  const data=await new Promise((resolve,reject)=>{const tx=db.transaction('shares','readwrite'),store=tx.objectStore('shares'),r=store.getAll();r.onsuccess=()=>{const all=r.result||[];all.forEach(x=>store.delete(x.id));resolve(all)};r.onerror=()=>reject(r.error)});
+  let n=0;for(const pack of data){if(pack.text&&addTextEntry(pack.text,'Viber · izravno podijeljena poruka'))n++;if(Array.isArray(pack.files)){addOrderFiles(pack.files);n+=pack.files.length;}}
+  db.close();if(n){selectTab('orders');notice('Iz Vibera preuzeto '+n+' stavki. Kliknite „Prepoznaj narudžbe”.','success')}history.replaceState({},'',location.pathname);
+ }catch(err){notice('Dijeljenje iz Vibera nije moguće učitati: '+err.message,'error')}
+}
+
+function init(){if(CAT.length!==79)throw Error('Očekivano 79 artikala, pronađeno '+CAT.length);$('orderDate').value=today();load();$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)selectTab(b.dataset.tab)});bindOrderDrop();initCloudUi();$('installDeviceAi').onclick=prepareDeviceAi;$('testDeviceAi').onclick=testDeviceAi;$('deviceModel').onchange=()=>{if(deviceAiPipe&&deviceAiModel!==$('deviceModel').value)aiStatus('Odabrali ste drugi model. Kliknite Učitaj AI za promjenu.');};probeDeviceAi();dropBind('plDrop','plFiles',plQueue,true,'plFilesList');$('exampleBtn').onclick=()=>{$('orderText').value='Kupac: Konoba Mondo\n10x White Tartufata 90g\n6x Olive oil with black truffle slice 250ml\n4x Tartufata 500g (10%)\n8x Salt with black truffles 100g\nNapomena: Dostava u petak do 10:00';notice('Učitan primjer. Kliknite Prepoznaj stavke narudžbe.','info')};$('processOrder').onclick=processOrder;$('orderPreview').addEventListener('change',e=>{const t=e.target,oi=Number(t.dataset.draftCustomer??t.dataset.draftDate??t.dataset.draftNotes??t.dataset.draftCode??t.dataset.draftQty??t.dataset.draftSelect);if(!Number.isInteger(oi)||!orderDraft[oi])return;const o=orderDraft[oi],ii=Number(t.dataset.ii);if(t.dataset.draftCustomer!==undefined)o.customer=t.value.trim();else if(t.dataset.draftDate!==undefined)o.date=t.value;else if(t.dataset.draftNotes!==undefined)o.notes=t.value;else if(t.dataset.draftSelect!==undefined)o.selected=t.checked;else if(t.dataset.draftCode!==undefined){o.items[ii].code=t.value;o.items[ii].confidence=t.value?1:0;}else if(t.dataset.draftQty!==undefined){o.items[ii].qty=t.value===''?0:Number(t.value);}renderOrderDraft();});
+$('orderPreview').addEventListener('input',e=>{const oi=e.target.dataset.ocrText;if(oi!==undefined&&orderDraft[+oi])orderDraft[+oi].sourceText=e.target.value;});
+$('orderPreview').addEventListener('click',e=>{const redo=e.target.closest('[data-reprocess-ocr]');if(redo){const idx=Number(redo.dataset.reprocessOcr),o=orderDraft[idx];if(o){const draft=parseOcrOrders(o.sourceText).find(z=>z.items?.length);if(draft){o.items=draft.items.map(it=>{const match=findProduct(it.raw,it.code);return {...it,code:match.product?.code||'',confidence:match.confidence};});if(draft.customer&&!/^nepoznati kupac/i.test(draft.customer))o.customer=draft.customer;o.notes=draft.notes||o.notes;o.duplicate=duplicateReason(o);renderOrderDraft();notice('OCR tekst je ponovno obrađen. Provjerite šifre i količine.','info')}else notice('Iz ispravljenog teksta nisu prepoznate stavke. Provjerite redove i količine.','error')}return;}
+if(e.target.closest('#saveDraft'))return saveOrderDraft();if(e.target.closest('#discardDraft')){orderDraft=[];renderOrderDraft();return}const del=e.target.closest('[data-remove-draftitem]');if(del){const o=orderDraft[Number(del.dataset.removeDraftitem)];if(o)o.items.splice(Number(del.dataset.ii),1);renderOrderDraft();return;}const add=e.target.closest('[data-add-draftitem]');if(add){const o=orderDraft[Number(add.dataset.addDraftitem)];if(o)o.items.push({raw:'Ručno dodan proizvod',code:'',qty:0,confidence:0});renderOrderDraft();}});
+$('ordersList').addEventListener('change',e=>{const el=e.target,o=state.orders.find(x=>x.id===(el.dataset.customer||el.dataset.date||el.dataset.ordpl||el.dataset.qty||el.dataset.price));if(!o)return;if(el.dataset.customer!==undefined)o.customer=el.value.trim()||'Nepoznati kupac';else if(el.dataset.date!==undefined){if(!dayOf(el.value))return notice('Neispravan datum.','error');o.date=el.value;o.day=dayOf(o.date);}else if(el.dataset.ordpl!==undefined){o.priceListId=el.value;o.items.forEach(i=>i.unitPrice=getPrice(i.code,el.value));}else{const it=o.items.find(x=>x.id===el.dataset.item);if(!it)return;if(el.dataset.qty!==undefined){const n=Number(el.value);if(!(n>0))return notice('Količina mora biti veća od nule.','error');it.qty=n;}else if(el.dataset.price!==undefined){const n=pval(el.value);it.unitPrice=n;}}save();renderOrders();});$('ordersList').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.delorder){if(!confirm('Izbrisati narudžbu?'))return;state.orders=state.orders.filter(o=>o.id!==b.dataset.delorder);}else if(b.dataset.delitem){const o=state.orders.find(x=>x.id===b.dataset.delitem);if(o)o.items=o.items.filter(i=>i.id!==b.dataset.item);}else if(b.dataset.addorderitem){const o=state.orders.find(x=>x.id===b.dataset.addorderitem);const select=[...$('ordersList').querySelectorAll('[data-addselect]')].find(x=>x.dataset.addselect===b.dataset.addorderitem);const p=BYCODE.get(select?.value);if(o&&p)o.items.push({id:uid('it'),code:p.code,nameHr:p.name,qty:1,unitPrice:getPrice(p.code,o.priceListId)});}save();render();});$('orderSearch').oninput=renderOrders;$('newOrder').onclick=()=>{const pl=defaultPl(),p=CAT[0];state.orders.unshift({id:uid('NAR'),customer:'Novi kupac',date:today(),notes:'',priceListId:pl.id,items:[{id:uid('it'),code:p.code,nameHr:p.name,qty:1,unitPrice:getPrice(p.code,pl.id)}]});save();render();};$('exportOrders').onclick=()=>exportOrders('xlsx');$('exportTop').onclick=()=>exportOrders('xlsx');$('csvOrders').onclick=()=>exportOrders('csv');
+$('customerList').onclick=e=>{const t=e.target.closest('[data-selectpl]');if(t){selectedPl=t.dataset.selectpl;priceDraft=[];$('plPreview').innerHTML='';renderPriceLists()}};$('newMode').onchange=e=>$('cloneSettings').classList.toggle('hide',e.target.value!=='clone');$('createPl').onclick=()=>{const name=$('newCustomer').value.trim();if(!name)return notice('Unesite naziv kupca.','error');if(state.priceLists.some(p=>textNorm(p.customerName)===textNorm(name)))return notice('Cjenik ovog kupca već postoji.','error');const mode=$('newMode').value,prices={};if(mode==='all')for(const c of CAT)prices[c.code]={price:null,source:'Prazno',updatedAt:now()};if(mode==='clone'){const src=getPl($('cloneSource').value),pct=Number($('clonePercent').value);if(!Number.isFinite(pct)||pct< -100)return notice('Neispravan postotak.','error');for(const [code,e]of Object.entries(src?.prices||{}))prices[code]={price:validPrice(e.price)?+((Number(e.price)*(1+pct/100)).toFixed(2)):null,source:'Kopija',updatedAt:now()};}const p={id:uid('pl'),customerName:name,isDefault:false,prices};state.priceLists.push(p);selectedPl=p.id;$('newCustomer').value='';save();render();notice('Kreiran cjenik '+name+'.','success')};$('deletePl').onclick=()=>{const p=getPl(selectedPl);if(!p||p.isDefault)return;if(!confirm('Obrisati cjenik '+p.customerName+'? Postojeće narudžbe zadržavaju svoje cijene.'))return;state.priceLists=state.priceLists.filter(x=>x.id!==p.id);selectedPl=defaultPl().id;save();render();};$('processPl').onclick=processPriceList;$('plPreview').addEventListener('change',e=>{const t=e.target;let idx;if(t.dataset.dpriceCode!==undefined){idx=+t.dataset.dpriceCode;priceDraft[idx].code=t.value;}if(t.dataset.dpriceValue!==undefined){idx=+t.dataset.dpriceValue;priceDraft[idx].price=pval(t.value);}if(t.dataset.dpriceCheck!==undefined){idx=+t.dataset.dpriceCheck;priceDraft[idx].selected=t.checked;}});$('plPreview').addEventListener('click',e=>{if(e.target.closest('#savePriceDraft'))savePriceDraft();if(e.target.closest('#discardPriceDraft')){priceDraft=[];renderPriceDraft()}});
+$('addPlProduct').innerHTML=productsOptions();$('addPlRow').onclick=()=>{const p=getPl(selectedPl),code=$('addPlProduct').value,price=pval($('addPlPrice').value);p.prices[code]={price,source:'Ručno',updatedAt:now()};$('addPlPrice').value='';save();render();};$('plTable').addEventListener('change',e=>{const t=e.target;if(t.dataset.editpl===undefined)return;const p=getPl(selectedPl);p.prices[t.dataset.editpl]={price:pval(t.value),source:'Ručno',updatedAt:now()};save();renderDatabase();});$('plTable').addEventListener('click',e=>{const b=e.target.closest('[data-rempl]');if(!b)return;delete getPl(selectedPl).prices[b.dataset.rempl];save();render();});$('plSearch').oninput=renderPriceLists;
+$('dbCustomer').onchange=renderDatabase;$('dbSearch').oninput=renderDatabase;$('dbXlsx').onclick=()=>exportDb('xlsx');$('dbCsv').onclick=()=>exportDb('csv');$('catalogSearch').oninput=renderCatalog;$('backupBtn').onclick=backup;$('backupBottom').onclick=backup;$('restoreBtn').onclick=()=>$('restoreFile').click();$('restoreFile').onchange=async e=>{const f=e.target.files?.[0];e.target.value='';if(!f)return;try{const data=JSON.parse(await f.text());const x=data.data||data;if(!Array.isArray(x.priceLists)||!Array.isArray(x.orders)||!x.priceLists.length)throw Error('Neispravan format.');if(!confirm('Zamijeniti postojeće narudžbe i cjenike podacima iz kopije?'))return;state={priceLists:x.priceLists,orders:x.orders};selectedPl=state.priceLists[0].id;save();render();notice('Sigurnosna kopija uspješno učitana.','success');}catch(err){notice('Vraćanje nije uspjelo: '+err.message,'error')}};initViberEvents();restoreSharedInbox();render();}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){
+ window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA service worker nije aktivan:',e)));
+}
+window.addEventListener('error',e=>notice('Greška aplikacije: '+e.message,'error'));window.addEventListener('unhandledrejection',e=>notice('Greška obrade: '+(e.reason?.message||e.reason),'error'));try{init();}catch(e){notice('Pokretanje nije uspjelo: '+e.message,'error');console.error(e);}
+})();
+</script>
+</body>
+</html>
